@@ -14,28 +14,43 @@ body{margin:0;background:var(--bg);color:var(--tx);font:13px/1.4 "Space Grotesk"
 .brand{display:flex;gap:12px;align-items:center}
 .brand b{display:block;font-size:18px;line-height:1.1}.brand small{color:var(--mu);font-size:10px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
 .chip{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:7px 14px;font-size:12px;color:var(--mu);display:flex;gap:8px;align-items:center}
-.chip input[type="date"]{background:transparent;border:0;color:var(--tx);font:inherit;font-weight:600;outline:0;cursor:pointer;color-scheme:dark}
+.chip input[type="date"],.chip select{background:transparent;border:0;color:var(--tx);font:inherit;font-weight:600;outline:0;cursor:pointer;color-scheme:dark}
+.chip select option{background:var(--p);color:var(--tx)}
 .rt{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.btn{font:inherit;font-weight:600;font-size:12px;color:var(--tx);background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:8px 15px;cursor:pointer;display:inline-flex;gap:6px;align-items:center;text-decoration:none}
+.btn{font:inherit;font-weight:600;font-size:12px;color:var(--tx);background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:8px 15px;cursor:pointer;display:inline-flex;gap:6px;align-items:center;text-decoration:none;transition:border-color .2s,transform .15s}
 .btn:hover{border-color:var(--or)}
+.btn:active{transform:scale(.97)}
 .btn-or{background:var(--or);border-color:var(--or);color:#1a0b00;font-weight:700}
-.btn-sm{padding:4px 10px;font-size:11px}
+.btn-sm{padding:5px 11px;font-size:11px}
 .card{background:var(--p);border:1px solid var(--bd);border-radius:26px;padding:18px;overflow-x:auto}
-.ch{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;border-bottom:1px solid var(--bd);padding-bottom:10px}
+.ch{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px;border-bottom:1px solid var(--bd);padding-bottom:10px;flex-wrap:wrap}
 .ch h3{margin:0;font-size:15px;color:var(--or);text-transform:uppercase;letter-spacing:.03em}
+.sub-note{margin:4px 0 0;font-size:11px;color:var(--mu);font-weight:400;line-height:1.45}
+.sub-note b{color:var(--tx);font-weight:600}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:960px){.grid2{grid-template-columns:1fr}}
+.sc-x{overflow-x:auto;padding-bottom:4px}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.tbl-teknis{min-width:1360px}
 th,td{border:1px solid var(--bd);padding:7px 9px;text-align:left;vertical-align:top}
-th{background:var(--p2);color:var(--mu);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
-td input,td select{width:100%;background:#111114;color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:5px 8px;font:inherit;font-size:12px;outline:0}
+th{background:var(--p2);color:var(--mu);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+td input,td select{width:100%;background:#111114;color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:6px 8px;font:inherit;font-size:12px;outline:0}
 td input:focus,td select:focus{border-color:var(--or)}
 .kendala-in{margin-top:6px;border-color:#f59e0b !important;background:#261b0d !important}
+.det-in{margin-top:4px}
 .badge{display:inline-block;border-radius:999px;padding:2px 9px;font-size:10px;font-weight:700}
 .b-done{background:#12382a;color:var(--on)}.b-prog{background:#3a2210;color:var(--or)}.b-tim{background:var(--p2);color:var(--mu);margin-top:4px}
 .print-head{display:none}
 #st{font-size:12px;color:var(--or);font-weight:600}
 #st.err{color:var(--off)}
+
+/* Filter Bar & Notifikasi Animasi */
+.flt-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.spin{display:inline-block;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.flt-notif{display:none;align-items:center;gap:6px;background:#12382a;border:1px solid rgba(77,240,165,.35);color:var(--on);border-radius:999px;padding:5px 12px;font-size:11px;font-weight:600}
+.flt-notif.show{display:inline-flex;animation:popBadge .38s cubic-bezier(.16,1,.3,1)}
+@keyframes popBadge{0%{opacity:0;transform:translateY(-4px) scale(.94)}100%{opacity:1;transform:translateY(0) scale(1)}}
 
 /* ==================== FORMAT CETAK PDF (A4 LANDSCAPE) ==================== */
 @media print {
@@ -48,9 +63,11 @@ td input:focus,td select:focus{border-color:var(--or)}
     border-bottom: 2px solid #000; padding-bottom: 4px; margin-bottom: 6px;
   }
   .card { background: #fff !important; border: none !important; border-radius: 0 !important; padding: 0 !important; overflow: visible !important; }
+  .sc-x { overflow: visible !important; }
+  .tbl-teknis { min-width: 100% !important; }
   .ch { border-bottom: 1px solid #000; padding-bottom: 2px; margin-bottom: 4px; }
   .ch h3 { color: #000 !important; font-size: 10px; }
-  th { background: #ff6b00 !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; font-size: 8px; padding: 4px; border: 1px solid #333 !important; }
+  th { background: #ff6b00 !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; font-size: 8px; padding: 4px; border: 1px solid #333 !important; white-space: normal; }
   td { border: 1px solid #444 !important; color: #000 !important; padding: 3px 5px; font-size: 8px; }
   tr { break-inside: avoid; page-break-inside: avoid; }
   td input, td select {
@@ -72,7 +89,7 @@ td input:focus,td select:focus{border-color:var(--or)}
     </div>
     <div class="rt">
       <div class="chip">Tanggal Report: <input type="date" id="tglReport"></div>
-      <button class="btn" id="btnSync" onclick="loadDaily()">🔄 Tarik Data</button>
+      <button class="btn" id="btnSync" onclick="loadDaily(false)">🔄 Tarik Data</button>
       <button class="btn btn-or" onclick="window.print()">🖨️ Export PDF</button>
     </div>
   </div>
@@ -81,7 +98,12 @@ td input:focus,td select:focus{border-color:var(--or)}
 
   <!-- BLOK 1: UPDATE TASK (H-1) -->
   <div class="card">
-    <div class="ch"><h3 id="hBlok1">UPDATE TASK</h3></div>
+    <div class="ch">
+      <div>
+        <h3 id="hBlok1">UPDATE TASK</h3>
+        <p class="sub-note no-print">Rekapitulasi otomatis jumlah status WO berdasarkan data aktif pada tabel <b>Pendingan Work Order</b> (mengikuti filter bulan yang dipilih).</p>
+      </div>
+    </div>
     <table>
       <thead>
         <tr>
@@ -101,37 +123,45 @@ td input:focus,td select:focus{border-color:var(--or)}
   <!-- BLOK 2: REPORT TEKNIS (H-1 AUTO TS AREA + TS REPS) -->
   <div class="card">
     <div class="ch">
-      <h3 id="hBlok2">REPORT TEKNIS</h3>
+      <div>
+        <h3 id="hBlok2">REPORT TEKNIS</h3>
+        <p class="sub-note no-print">Ditarik otomatis dari GSheet laporan harian <b>TS Area</b> &amp; <b>TS Reps</b> tanggal H-1. Geser tabel ke samping untuk input/edit manual; <b>SLA</b> otomatis <i>On Target</i> jika status <b>Done</b>, dan kolom <b>Kendala</b> muncul jika status selain Done.</p>
+      </div>
       <button class="btn btn-sm no-print" onclick="addTeknisRow()">+ Tambah Baris</button>
     </div>
-    <table>
-      <thead>
-        <tr>
-          <th style="width:120px">No Tiket</th>
-          <th style="width:78px">Tanggal</th>
-          <th style="width:55px">Start</th>
-          <th style="width:55px">End</th>
-          <th style="width:145px">Nama Site</th>
-          <th style="width:65px">Segment</th>
-          <th style="width:120px">Case Klasifikasi</th>
-          <th>Detail Pekerjaan &amp; Kendala</th>
-          <th style="width:52px">Durasi</th>
-          <th style="width:85px">Status</th>
-          <th style="width:75px">SLA</th>
-          <th style="width:110px">PIC</th>
-          <th class="no-print" style="width:36px"></th>
-        </tr>
-      </thead>
-      <tbody id="tbTeknis"></tbody>
-    </table>
+    <div class="sc-x">
+      <table class="tbl-teknis">
+        <thead>
+          <tr>
+            <th style="width:135px">No Tiket</th>
+            <th style="width:105px">Tanggal</th>
+            <th style="width:78px">Start</th>
+            <th style="width:78px">End</th>
+            <th style="width:185px">Nama Site</th>
+            <th style="width:95px">Segment</th>
+            <th style="width:165px">Case Klasifikasi</th>
+            <th style="width:270px">Detail Pekerjaan &amp; Kendala</th>
+            <th style="width:65px">Durasi</th>
+            <th style="width:115px">Status</th>
+            <th style="width:85px">SLA</th>
+            <th style="width:140px">PIC</th>
+            <th class="no-print" style="width:40px"></th>
+          </tr>
+        </thead>
+        <tbody id="tbTeknis"></tbody>
+      </table>
+    </div>
   </div>
 
-  <!-- BLOK 3 & 4: JADWAL TEKNIS & SHIFT ROSTER (HARI H - INPUT MANUAL) -->
+  <!-- BLOK 3 & 4: JADWAL TEKNIS (TS AREA & REPS) & SHIFT ROSTER (HARI H - INPUT MANUAL) -->
   <div class="grid2">
     <div class="card">
       <div class="ch">
-        <h3 id="hBlok3">JADWAL TEKNIS</h3>
-        <button class="btn btn-sm no-print" onclick="addJadwalRow()">+ Tambah Site</button>
+        <div>
+          <h3 id="hBlok3Area">JADWAL TEKNIS TS AREA</h3>
+          <p class="sub-note no-print">Input manual rencana penugasan lapangan tim <b>TS Area</b> untuk tanggal report berjalan.</p>
+        </div>
+        <button class="btn btn-sm no-print" onclick="addJadwalRow('tbJadwalArea')">+ Tambah Site</button>
       </div>
       <table>
         <thead>
@@ -142,13 +172,35 @@ td input:focus,td select:focus{border-color:var(--or)}
             <th class="no-print" style="width:36px"></th>
           </tr>
         </thead>
-        <tbody id="tbJadwal"></tbody>
+        <tbody id="tbJadwalArea"></tbody>
+      </table>
+
+      <div class="ch" style="margin-top:16px">
+        <div>
+          <h3 id="hBlok3Reps">JADWAL TEKNIS TS REPRESENTATIVE</h3>
+          <p class="sub-note no-print">Input manual rencana penugasan lapangan tim <b>TS Representative</b> untuk tanggal report berjalan.</p>
+        </div>
+        <button class="btn btn-sm no-print" onclick="addJadwalRow('tbJadwalReps')">+ Tambah Site</button>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Nama Site</th>
+            <th style="width:155px">Klasifikasi</th>
+            <th style="width:125px">PIC</th>
+            <th class="no-print" style="width:36px"></th>
+          </tr>
+        </thead>
+        <tbody id="tbJadwalReps"></tbody>
       </table>
     </div>
 
     <div class="card">
       <div class="ch">
-        <h3 id="hBlok4Area">JADWAL TECHNICAL SUPPORT AREA</h3>
+        <div>
+          <h3 id="hBlok4Area">JADWAL TECHNICAL SUPPORT AREA</h3>
+          <p class="sub-note no-print">Input manual status shift, cuti, atau off personil <b>TS Area</b> pada tanggal report berjalan.</p>
+        </div>
         <button class="btn btn-sm no-print" onclick="addShiftRow('tbShiftArea')">+ Personil</button>
       </div>
       <table>
@@ -157,7 +209,10 @@ td input:focus,td select:focus{border-color:var(--or)}
       </table>
 
       <div class="ch" style="margin-top:16px">
-        <h3 id="hBlok4Reps">JADWAL TECHNICAL SUPPORT REPRESENTATIVE</h3>
+        <div>
+          <h3 id="hBlok4Reps">JADWAL TECHNICAL SUPPORT REPRESENTATIVE</h3>
+          <p class="sub-note no-print">Input manual status shift, cuti, atau off personil <b>TS Representative</b> pada tanggal report berjalan.</p>
+        </div>
         <button class="btn btn-sm no-print" onclick="addShiftRow('tbShiftReps')">+ Personil</button>
       </div>
       <table>
@@ -167,9 +222,20 @@ td input:focus,td select:focus{border-color:var(--or)}
     </div>
   </div>
 
-  <!-- BLOK 5: PENDINGAN WO (LIVE SNAPSHOT) -->
+  <!-- BLOK 5: PENDINGAN WO (LIVE SNAPSHOT + 2 FILTER BULAN) -->
   <div class="card">
-    <div class="ch"><h3>PENDINGAN WORK ORDER</h3></div>
+    <div class="ch">
+      <div style="flex:1;min-width:260px">
+        <h3>PENDINGAN WORK ORDER</h3>
+        <p class="sub-note no-print">Sumber: <b>REKAP ADMIN BLIP OPS BALI 2026</b>. Ketentuan: <b>Bulan 1 (Bulan Sebelumnya)</b> hanya menarik WO berstatus <i>On Progress</i>, sedangkan <b>Bulan 2 (Bulan Berjalan)</b> menarik semua status pekerjaan. Kategori tanpa data otomatis disembunyikan.</p>
+      </div>
+      <div class="flt-bar no-print">
+        <div class="chip" style="padding:5px 12px">Bulan 1: <select id="fBulan1" aria-label="Filter Bulan 1"></select></div>
+        <div class="chip" style="padding:5px 12px">Bulan 2: <select id="fBulan2" aria-label="Filter Bulan 2"></select></div>
+        <button class="btn btn-or btn-sm" id="btnFilterWO" onclick="applyPendinganFilter()">Terapkan Filter</button>
+        <span id="filterNotif" class="flt-notif"></span>
+      </div>
+    </div>
     <div id="wrapPendingan"></div>
   </div>
 </div>
@@ -187,18 +253,23 @@ const ROSTER_REPS = [
   'Putu Karaska Radita Putra', 'Made Deny Permana'
 ];
 const SHIFT_LIST = ['Shift 1 (08.30-17.30)', 'Shift 2 (14.00-22.00)', 'Cuti', 'Off', 'SPPD'];
+let customFilterActive = false;
 
 function init() {
   const now = new Date();
   const iso = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
   const inp = document.getElementById('tglReport');
   inp.value = iso;
-  inp.onchange = loadDaily;
+  inp.onchange = () => {
+    customFilterActive = false;
+    loadDaily(false);
+  };
 
   ROSTER_AREA.forEach(n => addShiftRow('tbShiftArea', n));
   ROSTER_REPS.forEach(n => addShiftRow('tbShiftReps', n));
-  addJadwalRow();
-  loadDaily();
+  addJadwalRow('tbJadwalArea');
+  addJadwalRow('tbJadwalReps');
+  loadDaily(false);
 }
 
 function addShiftRow(id, nama = '') {
@@ -210,24 +281,45 @@ function addShiftRow(id, nama = '') {
   document.getElementById(id).appendChild(tr);
 }
 
-function addJadwalRow() {
+function addJadwalRow(tbodyId) {
   const tr = document.createElement('tr');
   tr.innerHTML = `
     <td><input type="text" placeholder="Nama Site..."></td>
     <td><select><option>Preventive</option><option>Maintenance Lastmile</option><option>Maintenance Perangkat</option><option>Instalasi</option><option>Perapihan</option></select></td>
     <td><input type="text" placeholder="PIC Teknisi..."></td>
     <td class="no-print"><button class="btn btn-sm" onclick="this.closest('tr').remove()">✕</button></td>`;
-  document.getElementById('tbJadwal').appendChild(tr);
+  document.getElementById(tbodyId).appendChild(tr);
 }
 
-async function loadDaily() {
+function applyPendinganFilter() {
+  customFilterActive = true;
+  loadDaily(true);
+}
+
+async function loadDaily(fromFilterBtn = false) {
   const st = document.getElementById('st');
   const d = document.getElementById('tglReport').value;
+  const btnFlt = document.getElementById('btnFilterWO');
+  const notif = document.getElementById('filterNotif');
+
   st.className = 'no-print';
   st.textContent = '⏳ Menarik data dari TS Area, TS Reps & Rekap Pendingan WO...';
 
+  if (fromFilterBtn) {
+    btnFlt.disabled = true;
+    btnFlt.innerHTML = '<span class="spin">⏳</span> Memfilter...';
+    notif.classList.remove('show');
+  }
+
+  let url = `${API}?api=daily&date=${encodeURIComponent(d)}&t=${Date.now()}`;
+  if (customFilterActive) {
+    const m1 = document.getElementById('fBulan1').value;
+    const m2 = document.getElementById('fBulan2').value;
+    url += `&m1=${encodeURIComponent(m1)}&m2=${encodeURIComponent(m2)}`;
+  }
+
   try {
-    const res = await fetch(`${API}?api=daily&date=${encodeURIComponent(d)}&t=${Date.now()}`);
+    const res = await fetch(url);
     if (!res.ok) throw new Error('HTTP ' + res.status);
     const data = await res.json();
     if (data.error) throw new Error(data.error);
@@ -237,17 +329,42 @@ async function loadDaily() {
     document.getElementById('printTitle').textContent = `REPORT BLIP TECH OPS BALI ${data.tanggalReportJudul}`;
     document.getElementById('hBlok1').textContent = `UPDATE TASK ${data.tanggalHMin1}`;
     document.getElementById('hBlok2').textContent = `REPORT TEKNIS ${data.tanggalHMin1}`;
-    document.getElementById('hBlok3').textContent = `JADWAL TEKNIS ${data.tanggalReport}`;
+    document.getElementById('hBlok3Area').textContent = `JADWAL TEKNIS TS AREA ${data.tanggalReport}`;
+    document.getElementById('hBlok3Reps').textContent = `JADWAL TEKNIS TS REPRESENTATIVE ${data.tanggalReport}`;
     document.getElementById('hBlok4Area').textContent = `JADWAL TECHNICAL SUPPORT AREA ${data.tanggalReport}`;
     document.getElementById('hBlok4Reps').textContent = `JADWAL TECHNICAL SUPPORT REPRESENTATIVE ${data.tanggalReport}`;
 
+    populateMonthFilters(data.availableMonths || [], data.selectedM1 || '', data.selectedM2 || '');
     renderUpdate(data.updateTask || []);
     renderTeknis(data.reportTeknis || [], data.tanggalHMin1);
     renderPendingan(data.pendinganWO || []);
+
+    if (fromFilterBtn) {
+      const lbl1 = data.selectedM1 && data.selectedM1 !== 'NONE' ? data.selectedM1.replace(/^rekap /i, '') : '';
+      const lbl2 = data.selectedM2 && data.selectedM2 !== 'NONE' ? data.selectedM2.replace(/^rekap /i, '') : '';
+      const ket = [lbl1, lbl2].filter(Boolean).join(' & ') || 'Semua';
+      notif.textContent = `✓ Update data selesai (${ket})`;
+      notif.classList.remove('show');
+      void notif.offsetWidth; // trigger reflow agar animasi ulang mulus
+      notif.classList.add('show');
+    }
   } catch (e) {
     st.className = 'no-print err';
     st.textContent = 'Gagal memuat data: ' + e.message;
+  } finally {
+    if (fromFilterBtn) {
+      btnFlt.disabled = false;
+      btnFlt.textContent = 'Terapkan Filter';
+    }
   }
+}
+
+function populateMonthFilters(months, sel1, sel2) {
+  const f1 = document.getElementById('fBulan1');
+  const f2 = document.getElementById('fBulan2');
+  const optNone = '<option value="NONE">-- Tidak Dipilih --</option>';
+  f1.innerHTML = optNone + months.map(m => `<option value="${esc(m)}"${m.toLowerCase()===sel1.toLowerCase()?' selected':''}>${esc(m)}</option>`).join('');
+  f2.innerHTML = optNone + months.map(m => `<option value="${esc(m)}"${m.toLowerCase()===sel2.toLowerCase()?' selected':''}>${esc(m)}</option>`).join('');
 }
 
 function renderUpdate(list) {
@@ -263,7 +380,7 @@ function renderTeknis(rows, tgl) {
   const tb = document.getElementById('tbTeknis');
   tb.innerHTML = '';
   if (!rows.length) {
-    tb.innerHTML = `<tr><td colspan="13" style="text-align:center;color:var(--mu)">Tidak ada data report teknis pada tanggal ${esc(tgl)}</td></tr>`;
+    tb.innerHTML = `<tr class="empty-row"><td colspan="13" style="text-align:center;color:var(--mu)">Tidak ada data report teknis otomatis pada tanggal ${esc(tgl)} (Klik "+ Tambah Baris" jika ada input manual)</td></tr>`;
     return;
   }
   rows.forEach(r => addTeknisRow(r));
@@ -271,20 +388,27 @@ function renderTeknis(rows, tgl) {
 
 function addTeknisRow(r = {}) {
   const tb = document.getElementById('tbTeknis');
+  const emptyRow = tb.querySelector('.empty-row');
+  if (emptyRow) emptyRow.remove();
+
   const stVal = r.status || 'Done';
   const isDone = stVal.toLowerCase() === 'done';
+  const isManual = !r.problem && !r.action;
+  const tglDefault = r.tanggal || document.getElementById('hBlok2').textContent.replace('REPORT TEKNIS ', '').replace(/\//g, '-');
+
   const tr = document.createElement('tr');
   tr.innerHTML = `
     <td><input type="text" value="${esc(r.tiket)}" placeholder="No Tiket"><span class="badge b-tim no-print">${esc(r.sumber || 'Manual')}</span></td>
-    <td><input type="text" value="${esc(r.tanggal)}"></td>
-    <td><input type="text" value="${esc(r.start)}" onchange="calcDurasi(this)"></td>
-    <td><input type="text" value="${esc(r.end)}" onchange="calcDurasi(this)"></td>
-    <td><input type="text" value="${esc(r.namaSite)}"></td>
-    <td><input type="text" value="${esc(r.segment)}"></td>
-    <td><input type="text" value="${esc(r.klasifikasi)}"></td>
+    <td><input type="text" value="${esc(tglDefault)}" placeholder="dd-mm-yyyy"></td>
+    <td><input type="text" value="${esc(r.start)}" placeholder="00:00" onchange="calcDurasi(this)"></td>
+    <td><input type="text" value="${esc(r.end)}" placeholder="00:00" onchange="calcDurasi(this)"></td>
+    <td><input type="text" value="${esc(r.namaSite)}" placeholder="Nama Site..."></td>
+    <td><input type="text" value="${esc(r.segment)}" placeholder="B2B/Retail"></td>
+    <td><input type="text" value="${esc(r.klasifikasi)}" placeholder="Klasifikasi..."></td>
     <td>
       ${r.problem ? `<div><b>Problem:</b> ${esc(r.problem)}</div>` : ''}
       ${r.action ? `<div><b>Action:</b> ${esc(r.action)}</div>` : ''}
+      ${isManual ? `<input type="text" class="det-in" placeholder="Detail pekerjaan / action...">` : ''}
       <input type="text" class="kendala-in" value="${esc(r.kendala)}" placeholder="⚠️ Isi kendala manual (Status bukan Done)..." style="display:${isDone ? 'none' : 'block'}">
     </td>
     <td class="c-dur">${esc(r.durasi)}</td>
@@ -294,7 +418,7 @@ function addTeknisRow(r = {}) {
       </select>
     </td>
     <td class="c-sla">${isDone ? 'On Target' : ''}</td>
-    <td><input type="text" value="${esc(r.pic)}"></td>
+    <td><input type="text" value="${esc(r.pic)}" placeholder="PIC..."></td>
     <td class="no-print"><button class="btn btn-sm" onclick="this.closest('tr').remove()">✕</button></td>`;
   tb.appendChild(tr);
 }
@@ -321,7 +445,7 @@ function calcDurasi(el) {
 function renderPendingan(groups) {
   const wrap = document.getElementById('wrapPendingan');
   if (!groups.length) {
-    wrap.innerHTML = '<div style="color:var(--mu)">Tidak ada data pendingan WO.</div>';
+    wrap.innerHTML = '<div style="color:var(--mu)">Tidak ada data pendingan WO pada bulan yang dipilih.</div>';
     return;
   }
   wrap.innerHTML = groups.map(g => `
