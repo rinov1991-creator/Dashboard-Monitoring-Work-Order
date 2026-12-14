@@ -14,7 +14,7 @@
 body{margin:0;background:var(--bg);color:var(--tx);font:13px/1.4 "Space Grotesk",system-ui,sans-serif}
 .w{max-width:1420px;margin:0 auto;padding:16px clamp(10px,2vw,24px) 44px;display:grid;gap:14px}
 
-/* Top Bar & Multi-Filter */
+/* Top Bar & Multi-Filter (Tampilan Web) */
 .bar1{background:var(--p);border:1px solid var(--bd);border-radius:24px;padding:14px 18px;display:grid;gap:12px}
 .bar-top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
 .brand{display:flex;gap:12px;align-items:center}
@@ -58,7 +58,7 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 .tbl-wo{min-width:1280px}
 th,td{border:1px solid var(--bd);padding:6px 8px;text-align:left;vertical-align:middle}
 th{background:var(--p2);color:var(--tpl);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap}
-.banner-row th{background:rgba(255,153,51,.16);color:var(--tpl);font-size:11px;text-align:left;padding:7px 10px}
+.banner-row th{background:rgba(255,153,51,.16);color:var(--tpl);font-size:11px;text-align:center;padding:7px 10px}
 .peach-cell{background:rgba(251,228,213,.08);font-weight:600}
 .gt-row td,.gt-row th{background:rgba(255,153,51,.18);color:var(--tpl);font-weight:700}
 .num{text-align:center}
@@ -77,11 +77,10 @@ td input:focus,td select:focus,td textarea:focus{border-color:var(--tpl)}
 .b-hold{background:#3a1822;color:var(--off)}
 .b-tim{background:var(--p2);color:var(--mu);margin-top:4px}
 
-.print-head{display:none}
+.print-head,.print-val{display:none}
 #st{font-size:12px;color:var(--tpl);font-weight:600}
 #st.err{color:var(--off)}
 
-/* Filter Bar & Notifikasi Animasi */
 .flt-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .spin{display:inline-block;animation:spin 1s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -89,44 +88,165 @@ td input:focus,td select:focus,td textarea:focus{border-color:var(--tpl)}
 .flt-notif.show{display:inline-flex;animation:popBadge .38s cubic-bezier(.16,1,.3,1)}
 @keyframes popBadge{0%{opacity:0;transform:translateY(-4px) scale(.94)}100%{opacity:1;transform:translateY(0) scale(1)}}
 
-/* ==================== FORMAT CETAK PDF (SESUAI TEMPLATE WORD) ==================== */
+/* ==================== FORMAT CETAK PDF (100% IDENTIK TEMPLATE WORD) ==================== */
 @media print {
-  @page { size: A4 landscape; margin: 7mm; }
-  body { background: #fff !important; color: #000 !important; font-family: Arial, Helvetica, sans-serif !important; font-size: 7.5px; }
-  .w { max-width: 100%; padding: 0; gap: 8px; }
-  .no-print { display: none !important; }
-  .print-head {
-    display: block; text-align: center; font-size: 11px; font-weight: 700;
-    color: #000 !important; margin-bottom: 4px; text-transform: uppercase;
+  @page { size: A4 landscape; margin: 10mm 11mm; }
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  body {
+    background: #fff !important;
+    color: #000 !important;
+    font-family: Calibri, Arial, Helvetica, sans-serif !important;
+    font-size: 6pt !important;
+    line-height: 1.2 !important;
   }
-  .card { background: #fff !important; border: none !important; border-radius: 0 !important; padding: 0 !important; overflow: visible !important; }
-  .sc-x { overflow: visible !important; padding: 0 !important; }
-  .tbl-ops, .tbl-wo { min-width: 100% !important; width: 100% !important; }
+  .w { display: block !important; max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+  .no-print { display: none !important; }
+
+  /* Judul Utama */
+  .print-head {
+    display: block !important;
+    text-align: center !important;
+    font-size: 10pt !important;
+    font-weight: 700 !important;
+    color: #000 !important;
+    margin: 0 0 6pt 0 !important;
+    text-transform: uppercase;
+  }
+
+  /* Hilangkan style card web */
+  .card {
+    background: #fff !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    margin: 0 0 8pt 0 !important;
+    overflow: visible !important;
+  }
+  .sc-x { overflow: visible !important; padding: 0 !important; margin-bottom: 8pt !important; }
   .ch { display: none !important; }
-  .grid2 { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 10px !important; }
+
+  /* Tabel Umum */
+  table {
+    border-collapse: collapse !important;
+    table-layout: fixed !important;
+    margin: 0 !important;
+  }
+  thead { display: table-header-group !important; }
+  tr { break-inside: avoid !important; page-break-inside: avoid !important; }
 
   th, .banner-row th {
-    background: #FF9933 !important; color: #000 !important;
-    -webkit-print-color-adjust: exact; print-color-adjust: exact;
-    font-size: 7px; font-weight: 700; padding: 3px 4px; border: 1px solid #000 !important; white-space: normal;
+    background: #FF9933 !important;
+    color: #000 !important;
+    font-size: 6pt !important;
+    font-weight: 700 !important;
+    text-align: center !important;
+    padding: 2pt 2.5pt !important;
+    border: 0.75pt solid #000 !important;
+    white-space: normal !important;
+    word-wrap: break-word !important;
+    vertical-align: middle !important;
   }
-  .banner-row th { font-size: 8px; text-align: left; }
+  .banner-row th {
+    font-size: 7pt !important;
+    padding: 2.5pt 4pt !important;
+  }
+  td {
+    background: #fff !important;
+    color: #000 !important;
+    font-size: 6pt !important;
+    padding: 2pt 2.5pt !important;
+    border: 0.75pt solid #000 !important;
+    vertical-align: middle !important;
+    white-space: normal !important;
+    word-wrap: break-word !important;
+    overflow-wrap: break-word !important;
+  }
+
+  /* Sembunyikan form input/textarea/select saat print, tampilkan teks murni */
+  td input, td textarea, td select, .badge { display: none !important; }
+  .print-val {
+    display: block !important;
+    white-space: pre-wrap !important;
+    word-break: break-word !important;
+    color: #000 !important;
+    font-size: 6pt !important;
+    line-height: 1.2 !important;
+  }
+  .print-val.c { text-align: center !important; }
+  .print-val.b { font-weight: 700 !important; }
+
+  /* 1. Tabel UPDATE TASK (Lebar presisi 166.4mm seperti Template Word) */
+  .tbl-update { width: 166.4mm !important; }
+  .tbl-update col.c-no { width: 7.8mm; }
+  .tbl-update col.c-task { width: 55.6mm; }
+  .tbl-update col.c-num { width: 20mm; }
+  .tbl-update col.c-gt { width: 23mm; }
   .peach-cell {
-    background: #FBE4D5 !important; color: #000 !important;
-    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    background: #FBE4D5 !important;
+    color: #000 !important;
+    font-weight: 400 !important;
   }
   .gt-row td, .gt-row th {
-    background: #FF9933 !important; color: #000 !important; font-weight: 700;
-    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    background: #FF9933 !important;
+    color: #000 !important;
+    font-weight: 700 !important;
   }
-  td { border: 1px solid #000 !important; color: #000 !important; padding: 2.5px 4px; font-size: 7px; background: #fff; }
-  tr { break-inside: avoid; page-break-inside: avoid; }
-  td input, td select, td textarea {
-    border: none !important; background: transparent !important; color: #000 !important;
-    padding: 0 !important; margin: 0 !important; font-size: 7px; min-height: 0 !important;
-    appearance: none; -webkit-appearance: none; resize: none;
+
+  /* 2. Tabel REPORT OPERATION (Lebar 100% dengan proporsi kolom Template Word) */
+  .tbl-ops { min-width: 100% !important; width: 100% !important; }
+  .tbl-ops col.c-tiket { width: 6.4%; }
+  .tbl-ops col.c-tgl   { width: 4.6%; }
+  .tbl-ops col.c-jam   { width: 2.8%; }
+  .tbl-ops col.c-site  { width: 11.9%; }
+  .tbl-ops col.c-seg   { width: 3.6%; }
+  .tbl-ops col.c-klas  { width: 8.1%; }
+  .tbl-ops col.c-prob  { width: 11.0%; }
+  .tbl-ops col.c-act   { width: 22.0%; }
+  .tbl-ops col.c-kend  { width: 11.0%; }
+  .tbl-ops col.c-dur   { width: 4.9%; }
+  .tbl-ops col.c-sla   { width: 4.6%; }
+  .tbl-ops col.c-pic   { width: 5.2%; }
+  .tbl-ops col.c-st    { width: 4.8%; }
+  .tbl-ops td.c-dur, .tbl-ops td.c-sla { text-align: center !important; }
+
+  /* 3 & 4. Grid Jadwal & Jam Kerja (Lebar 209.6mm dengan celah tengah 29.6mm) */
+  .grid2 {
+    display: flex !important;
+    justify-content: flex-start !important;
+    gap: 29.6mm !important;
+    margin: 0 0 8pt 0 !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
   }
-  .badge { border: none !important; background: transparent !important; color: #000 !important; padding: 0 !important; font-size: 7px; }
+  .grid2 .card {
+    width: 90mm !important;
+    flex: 0 0 90mm !important;
+    margin: 0 !important;
+  }
+  .tbl-jadwal, .tbl-shift { width: 90mm !important; }
+  .tbl-jadwal col { width: 30mm; }
+  .tbl-shift col.c-nm { width: 60mm; }
+  .tbl-shift col.c-ket { width: 30mm; }
+
+  /* 5. Tabel PENDINGAN WORK ORDER (Lebar 100% dengan proporsi kolom Template Word) */
+  .tbl-wo { min-width: 100% !important; width: 100% !important; }
+  .tbl-wo col.w-no   { width: 1.8%; }
+  .tbl-wo col.w-div  { width: 8.8%; }
+  .tbl-wo col.w-klas { width: 8.8%; }
+  .tbl-wo col.w-cust { width: 8.8%; }
+  .tbl-wo col.w-det  { width: 14.7%; }
+  .tbl-wo col.w-upd  { width: 14.7%; }
+  .tbl-wo col.w-dt   { width: 6.8%; }
+  .tbl-wo col.w-thk  { width: 4.3%; }
+  .tbl-wo col.w-st   { width: 5.3%; }
+  .tbl-wo td:nth-child(1),
+  .tbl-wo td:nth-child(7),
+  .tbl-wo td:nth-child(8),
+  .tbl-wo td:nth-child(9),
+  .tbl-wo td:nth-child(10),
+  .tbl-wo td:nth-child(11),
+  .tbl-wo td:nth-child(12),
+  .tbl-wo td:nth-child(13) { text-align: center !important; }
 }
 </style>
 </head>
@@ -137,16 +257,18 @@ td input:focus,td select:focus,td textarea:focus{border-color:var(--tpl)}
 
   <!-- HEADER & 4 FILTER TANGGAL MANDIRI -->
   <div class="bar1 no-print">
-    <div class="brand">
-      <a class="btn" href="index.html">← Monitoring WO</a>
-      <div>
-        <b>Laporan Harian Operation Bali</b>
-        <small>Sesuai Template Report Word • Auto-Sync TS Area, TS Reps &amp; Pendingan WO</small>
+    <div class="bar-top">
+      <div class="brand">
+        <a class="btn" href="index.html">← Monitoring WO</a>
+        <div>
+          <b>Laporan Harian Operation Bali</b>
+          <small>Sesuai Template Report Word • Auto-Sync TS Area, TS Reps &amp; Pendingan WO</small>
+        </div>
       </div>
-    </div>
-    <div class="rt">
-      <button class="btn" id="btnSync" onclick="loadDaily(false)">🔄 Tarik Data</button>
-      <button class="btn btn-or" onclick="window.print()">🖨️ Export PDF</button>
+      <div class="rt">
+        <button class="btn" id="btnSync" onclick="loadDaily(false)">🔄 Tarik Data</button>
+        <button class="btn btn-or" onclick="window.print()">🖨️ Export PDF</button>
+      </div>
     </div>
 
     <div class="flt-grid">
@@ -183,17 +305,26 @@ td input:focus,td select:focus,td textarea:focus{border-color:var(--tpl)}
         <p class="sub-note no-print">Baris <b>1 (Daily Activity)</b> dihitung otomatis dari tabel <b>Report Operation</b> di bawah, sedangkan baris <b>2–13</b> dihitung otomatis dari tabel <b>Pendingan Work Order</b> (mengikuti filter bulan yang aktif).</p>
       </div>
     </div>
-    <table>
+    <table class="tbl-update">
+      <colgroup>
+        <col class="c-no">
+        <col class="c-task">
+        <col class="c-num">
+        <col class="c-num">
+        <col class="c-num">
+        <col class="c-num">
+        <col class="c-gt">
+      </colgroup>
       <thead>
         <tr class="banner-row"><th colspan="7" id="bBlok1">UPDATE TASK 9 DESEMBER 2026</th></tr>
         <tr>
-          <th style="width:48px" class="num">NO</th>
+          <th class="num">NO</th>
           <th>TASK</th>
-          <th style="width:95px" class="num">DONE</th>
-          <th style="width:105px" class="num">ON PROGRES</th>
-          <th style="width:95px" class="num">HOLD</th>
-          <th style="width:95px" class="num">CANCEL</th>
-          <th style="width:115px" class="num">GRAND TOTAL</th>
+          <th class="num">DONE</th>
+          <th class="num">ON PROGRES</th>
+          <th class="num">HOLD</th>
+          <th class="num">CANCEL</th>
+          <th class="num">GRAND TOTAL</th>
         </tr>
       </thead>
       <tbody id="tbUpdate"></tbody>
@@ -211,23 +342,40 @@ td input:focus,td select:focus,td textarea:focus{border-color:var(--tpl)}
     </div>
     <div class="sc-x">
       <table class="tbl-ops">
+        <colgroup>
+          <col class="c-tiket">
+          <col class="c-tgl">
+          <col class="c-jam">
+          <col class="c-jam">
+          <col class="c-site">
+          <col class="c-seg">
+          <col class="c-klas">
+          <col class="c-prob">
+          <col class="c-act">
+          <col class="c-kend">
+          <col class="c-dur">
+          <col class="c-sla">
+          <col class="c-pic">
+          <col class="c-st">
+          <col class="no-print" style="width:36px">
+        </colgroup>
         <thead>
           <tr class="banner-row"><th colspan="15" id="bBlok2">REPORT OPERATION 9 DESEMBER 2026</th></tr>
           <tr>
-            <th style="width:130px">NO TIKET</th>
-            <th style="width:98px">TANGGAL</th>
-            <th style="width:68px">START</th>
-            <th style="width:68px">END</th>
-            <th style="width:175px">NAMA SITE</th>
-            <th style="width:80px">SEGMENT</th>
-            <th style="width:165px">CASE KLASIFIKASI</th>
-            <th style="width:190px">PROBLEM</th>
-            <th style="width:190px">ACTION</th>
-            <th style="width:170px">KENDALA</th>
-            <th style="width:62px" class="num">DURASI</th>
-            <th style="width:82px" class="num">SLA</th>
-            <th style="width:135px">PIC</th>
-            <th style="width:108px">STATUS</th>
+            <th>NO TIKET</th>
+            <th>TANGGAL</th>
+            <th>START</th>
+            <th>END</th>
+            <th>NAMA SITE</th>
+            <th>SEGMENT</th>
+            <th>CASE KLASIFIKASI</th>
+            <th>PROBLEM</th>
+            <th>ACTION</th>
+            <th>KENDALA</th>
+            <th class="num">DURASI</th>
+            <th class="num">SLA</th>
+            <th>PIC</th>
+            <th>STATUS</th>
             <th class="no-print" style="width:36px"></th>
           </tr>
         </thead>
@@ -246,13 +394,16 @@ td input:focus,td select:focus,td textarea:focus{border-color:var(--tpl)}
         </div>
         <button class="btn btn-sm no-print" onclick="addJadwalRow('tbJadwalArea')">+ Tambah Site</button>
       </div>
-      <table>
+      <table class="tbl-jadwal">
+        <colgroup>
+          <col><col><col><col class="no-print" style="width:34px">
+        </colgroup>
         <thead>
           <tr class="banner-row"><th colspan="4" id="bBlok3Area">JADWAL TECHNICAL SUPPORT AREA 10 DESEMBER 2026</th></tr>
           <tr>
             <th>NAMA SITE</th>
-            <th style="width:165px">CASE KLASIFIKASI</th>
-            <th style="width:135px">OFFICER</th>
+            <th>CASE KLASIFIKASI</th>
+            <th>OFFICER</th>
             <th class="no-print" style="width:34px"></th>
           </tr>
         </thead>
@@ -268,13 +419,16 @@ td input:focus,td select:focus,td textarea:focus{border-color:var(--tpl)}
         </div>
         <button class="btn btn-sm no-print" onclick="addJadwalRow('tbJadwalReps')">+ Tambah Site</button>
       </div>
-      <table>
+      <table class="tbl-jadwal">
+        <colgroup>
+          <col><col><col><col class="no-print" style="width:34px">
+        </colgroup>
         <thead>
           <tr class="banner-row"><th colspan="4" id="bBlok3Reps">JADWAL TECHNICAL SUPPORT REPRESENTATIVE 10 DESEMBER 2026</th></tr>
           <tr>
             <th>NAMA SITE</th>
-            <th style="width:165px">CASE KLASIFIKASI</th>
-            <th style="width:135px">OFFICER</th>
+            <th>CASE KLASIFIKASI</th>
+            <th>OFFICER</th>
             <th class="no-print" style="width:34px"></th>
           </tr>
         </thead>
@@ -293,12 +447,15 @@ td input:focus,td select:focus,td textarea:focus{border-color:var(--tpl)}
         </div>
         <button class="btn btn-sm no-print" onclick="addShiftRow('tbShiftArea')">+ Personil</button>
       </div>
-      <table>
+      <table class="tbl-shift">
+        <colgroup>
+          <col class="c-nm"><col class="c-ket"><col class="no-print" style="width:34px">
+        </colgroup>
         <thead>
           <tr class="banner-row"><th colspan="3" id="bBlok4Area">JAM KERJA TECHNICAL SUPPORT AREA 10 DESEMBER 2026</th></tr>
           <tr>
             <th>NAMA TIM</th>
-            <th style="width:185px">KETERANGAN</th>
+            <th>KETERANGAN</th>
             <th class="no-print" style="width:34px"></th>
           </tr>
         </thead>
@@ -314,12 +471,15 @@ td input:focus,td select:focus,td textarea:focus{border-color:var(--tpl)}
         </div>
         <button class="btn btn-sm no-print" onclick="addShiftRow('tbShiftReps')">+ Personil</button>
       </div>
-      <table>
+      <table class="tbl-shift">
+        <colgroup>
+          <col class="c-nm"><col class="c-ket"><col class="no-print" style="width:34px">
+        </colgroup>
         <thead>
           <tr class="banner-row"><th colspan="3" id="bBlok4Reps">JAM KERJA TECHNICAL SUPPORT REPRESENTATIVE 10 DESEMBER 2026</th></tr>
           <tr>
             <th>NAMA TIM</th>
-            <th style="width:185px">KETERANGAN</th>
+            <th>KETERANGAN</th>
             <th class="no-print" style="width:34px"></th>
           </tr>
         </thead>
@@ -394,6 +554,14 @@ const WO_CATEGORIES = [
 let teknisDates = [];
 let customFilterActive = false;
 let latestPendinganGroups = [];
+
+// Sinkronisasi isi input/textarea/select ke span khusus cetak PDF
+function syncPrintMirror(el) {
+  const td = el.closest('td');
+  if (!td) return;
+  const pv = td.querySelector('.print-val');
+  if (pv) pv.textContent = el.value;
+}
 
 function toIso(d) {
   return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -509,16 +677,20 @@ function init() {
 
   ROSTER_AREA.forEach(n => addShiftRow('tbShiftArea', n));
   ROSTER_REPS.forEach(n => addShiftRow('tbShiftReps', n));
-  addJadwalRow('tbJadwalArea');
-  addJadwalRow('tbJadwalReps');
+  // 6 baris jadwal kosong sesuai Template Report.docx
+  for (let i = 0; i < 6; i++) {
+    addJadwalRow('tbJadwalArea');
+    addJadwalRow('tbJadwalReps');
+  }
   loadDaily(false);
 }
 
 function addShiftRow(id, nama = '') {
   const tr = document.createElement('tr');
+  const defShift = SHIFT_LIST[0];
   tr.innerHTML = `
-    <td><input type="text" value="${esc(nama)}" placeholder="Nama tim..."></td>
-    <td><select>${SHIFT_LIST.map(s => `<option>${s}</option>`).join('')}</select></td>
+    <td><input type="text" value="${esc(nama)}" placeholder="Nama tim..." oninput="syncPrintMirror(this)"><span class="print-val">${esc(nama)}</span></td>
+    <td><select onchange="syncPrintMirror(this)">${SHIFT_LIST.map(s => `<option>${s}</option>`).join('')}</select><span class="print-val c">${esc(defShift)}</span></td>
     <td class="no-print"><button class="btn btn-sm" onclick="this.closest('tr').remove()">✕</button></td>`;
   document.getElementById(id).appendChild(tr);
 }
@@ -526,16 +698,17 @@ function addShiftRow(id, nama = '') {
 function addJadwalRow(tbodyId) {
   const tr = document.createElement('tr');
   tr.innerHTML = `
-    <td><input type="text" placeholder="Nama Site..."></td>
-    <td><select>
+    <td><input type="text" placeholder="Nama Site..." oninput="syncPrintMirror(this)"><span class="print-val c"></span></td>
+    <td><select onchange="syncPrintMirror(this)">
+      <option value="">-- Pilih --</option>
       <option>Preventive</option>
       <option>Maintenance Lastmile FO</option>
       <option>Maintenance Lastmile WE</option>
       <option>Maintenance Perangkat</option>
       <option>Instalasi</option>
       <option>Perapihan</option>
-    </select></td>
-    <td><input type="text" placeholder="Officer..."></td>
+    </select><span class="print-val c"></span></td>
+    <td><input type="text" placeholder="Officer..." oninput="syncPrintMirror(this)"><span class="print-val c"></span></td>
     <td class="no-print"><button class="btn btn-sm" onclick="this.closest('tr').remove()">✕</button></td>`;
   document.getElementById(tbodyId).appendChild(tr);
 }
@@ -623,7 +796,6 @@ function normalizeWoKey(raw) {
 }
 
 function recalcUpdateTask() {
-  // 1. Hitung Baris 1: Daily Activity dari tabel Report Operation
   let daDone = 0, daProg = 0, daHold = 0, daCancel = 0;
   document.querySelectorAll('#tbTeknis tr[data-row="1"]').forEach(tr => {
     const st = (tr.querySelector('.sel-status')?.value || '').toLowerCase();
@@ -633,7 +805,6 @@ function recalcUpdateTask() {
     else daProg++;
   });
 
-  // 2. Hitung Baris 2..13 dari latestPendinganGroups
   const woMap = {};
   WO_CATEGORIES.forEach(c => woMap[c.key] = { done: 0, prog: 0, hold: 0, cancel: 0 });
 
@@ -706,23 +877,24 @@ function addTeknisRow(r = {}) {
   const tr = document.createElement('tr');
   tr.setAttribute('data-row', '1');
   tr.innerHTML = `
-    <td><input type="text" value="${esc(r.tiket)}" placeholder="TT-..."><span class="badge b-tim no-print">${esc(r.sumber || 'Manual')}</span></td>
-    <td><input type="text" value="${esc(tglDefault)}" placeholder="dd-mm-yyyy"></td>
-    <td><input type="text" value="${esc(r.start)}" placeholder="00:00" onchange="calcDurasi(this)"></td>
-    <td><input type="text" value="${esc(r.end)}" placeholder="00:00" onchange="calcDurasi(this)"></td>
-    <td><input type="text" value="${esc(r.namaSite)}" placeholder="Nama Site..."></td>
-    <td><input type="text" value="${esc(r.segment)}" placeholder="B2B/Retail"></td>
-    <td><input type="text" value="${esc(r.klasifikasi)}" placeholder="Case Klasifikasi..."></td>
-    <td><textarea rows="1" placeholder="Problem...">${esc(r.problem)}</textarea></td>
-    <td><textarea rows="1" placeholder="Action...">${esc(r.action)}</textarea></td>
-    <td><textarea rows="1" class="kendala-in ${isDone ? '' : 'kendala-warn'}" placeholder="${isDone ? '-' : 'Isi kendala...'}">${esc(r.kendala)}</textarea></td>
+    <td><input type="text" value="${esc(r.tiket)}" placeholder="TT-..." oninput="syncPrintMirror(this)"><span class="print-val c">${esc(r.tiket)}</span><span class="badge b-tim no-print">${esc(r.sumber || 'Manual')}</span></td>
+    <td><input type="text" value="${esc(tglDefault)}" placeholder="dd-mm-yyyy" oninput="syncPrintMirror(this)"><span class="print-val c">${esc(tglDefault)}</span></td>
+    <td><input type="text" value="${esc(r.start)}" placeholder="00:00" onchange="calcDurasi(this)" oninput="syncPrintMirror(this)"><span class="print-val c">${esc(r.start)}</span></td>
+    <td><input type="text" value="${esc(r.end)}" placeholder="00:00" onchange="calcDurasi(this)" oninput="syncPrintMirror(this)"><span class="print-val c">${esc(r.end)}</span></td>
+    <td><input type="text" value="${esc(r.namaSite)}" placeholder="Nama Site..." oninput="syncPrintMirror(this)"><span class="print-val c">${esc(r.namaSite)}</span></td>
+    <td><input type="text" value="${esc(r.segment)}" placeholder="B2B/Retail" oninput="syncPrintMirror(this)"><span class="print-val c">${esc(r.segment)}</span></td>
+    <td><input type="text" value="${esc(r.klasifikasi)}" placeholder="Case Klasifikasi..." oninput="syncPrintMirror(this)"><span class="print-val c">${esc(r.klasifikasi)}</span></td>
+    <td><textarea rows="1" placeholder="Problem..." oninput="syncPrintMirror(this)">${esc(r.problem)}</textarea><span class="print-val">${esc(r.problem)}</span></td>
+    <td><textarea rows="1" placeholder="Action..." oninput="syncPrintMirror(this)">${esc(r.action)}</textarea><span class="print-val">${esc(r.action)}</span></td>
+    <td><textarea rows="1" class="kendala-in ${isDone ? '' : 'kendala-warn'}" placeholder="${isDone ? '-' : 'Isi kendala...'}" oninput="syncPrintMirror(this)">${esc(r.kendala)}</textarea><span class="print-val">${esc(r.kendala)}</span></td>
     <td class="c-dur num">${esc(r.durasi)}</td>
     <td class="c-sla num"><b>${isDone ? 'ON Target' : ''}</b></td>
-    <td><input type="text" value="${esc(r.pic)}" placeholder="PIC..."></td>
+    <td><input type="text" value="${esc(r.pic)}" placeholder="PIC..." oninput="syncPrintMirror(this)"><span class="print-val c">${esc(r.pic)}</span></td>
     <td>
       <select class="sel-status" onchange="onStatusChange(this)">
         ${['Done','On Progress','Hold','Cancel'].map(s => `<option${s.toLowerCase()===stVal.toLowerCase()?' selected':''}>${s}</option>`).join('')}
       </select>
+      <span class="print-val c ${isDone ? 'b' : ''}">${esc(stVal)}</span>
     </td>
     <td class="no-print"><button class="btn btn-sm" onclick="this.closest('tr').remove();recalcUpdateTask();">✕</button></td>`;
   tb.appendChild(tr);
@@ -733,6 +905,11 @@ function onStatusChange(sel) {
   const tr = sel.closest('tr');
   const isDone = sel.value.toLowerCase() === 'done';
   tr.querySelector('.c-sla').innerHTML = isDone ? '<b>ON Target</b>' : '';
+  const pv = sel.closest('td').querySelector('.print-val');
+  if (pv) {
+    pv.textContent = sel.value;
+    pv.className = `print-val c ${isDone ? 'b' : ''}`;
+  }
   const kIn = tr.querySelector('.kendala-in');
   if (isDone) {
     kIn.classList.remove('kendala-warn');
@@ -745,6 +922,7 @@ function onStatusChange(sel) {
 }
 
 function calcDurasi(el) {
+  syncPrintMirror(el);
   const tr = el.closest('tr');
   const inp = tr.querySelectorAll('input');
   const m1 = inp[2].value.trim().replace('.',':').match(/^(\d{1,2}):(\d{1,2})/);
@@ -758,7 +936,6 @@ function calcDurasi(el) {
 
 function renderPendingan(groups) {
   const wrap = document.getElementById('wrapPendingan');
-  // Urutkan sesuai urutan WO_CATEGORIES di Template Report.docx
   const ordered = [];
   const used = new Set();
 
@@ -783,33 +960,49 @@ function renderPendingan(groups) {
   wrap.innerHTML = ordered.map(g => `
     <div class="sc-x" style="margin-bottom:14px">
       <table class="tbl-wo">
+        <colgroup>
+          <col class="w-no">
+          <col class="w-div">
+          <col class="w-klas">
+          <col class="w-cust">
+          <col class="w-det">
+          <col class="w-upd">
+          <col class="w-dt">
+          <col class="w-dt">
+          <col class="w-thk">
+          <col class="w-dt">
+          <col class="w-dt">
+          <col class="w-dt">
+          <col class="w-st">
+        </colgroup>
         <thead>
-          <tr class="banner-row"><th colspan="13">PENDINGAN WORK ORDER ${esc(g.title)} (${g.items.length})</th></tr>
+          <tr class="banner-row"><th colspan="13">PENDINGAN WORK ORDER ${esc(g.title)} <span class="no-print">(${g.items.length})</span></th></tr>
           <tr>
-            <th style="width:36px" class="num">NO</th>
-            <th style="width:125px">DIVISI</th>
-            <th style="width:130px">KLASIFIKASI PEKERJAAN</th>
-            <th style="width:190px">NAMA CUSTOMER</th>
-            <th style="width:175px">DETAIL PEKERJAAN</th>
-            <th style="width:165px">UPDATE PROGRESS</th>
-            <th style="width:92px">WO MASUK</th>
-            <th style="width:72px" class="num">DURASI PENGERJAAN HK</th>
-            <th style="width:62px" class="num">TARGET HK</th>
-            <th style="width:92px">TARGET RFS TEKNIS</th>
-            <th style="width:92px">TANGGAL SELESAI</th>
-            <th style="width:92px">RFS SALES</th>
-            <th style="width:88px" class="num">STATUS</th>
+            <th class="num">NO</th>
+            <th>DIVISI</th>
+            <th>KLASIFIKASI PEKERJAAN</th>
+            <th>NAMA CUSTOMER</th>
+            <th>DETAIL PEKERJAAN</th>
+            <th>UPDATE PROGRESS</th>
+            <th>WO MASUK</th>
+            <th class="num">DURASI PENGERJAAN HK</th>
+            <th class="num">TARGET HK</th>
+            <th>TARGET RFS TEKNIS</th>
+            <th>TANGGAL SELESAI</th>
+            <th>RFS SALES</th>
+            <th class="num">STATUS</th>
           </tr>
         </thead>
         <tbody>
           ${g.items.map((it, idx) => {
             const stLow = (it.status || '').toLowerCase();
-            const cls = stLow.includes('done') ? 'b-done' : (stLow.includes('hold') || stLow.includes('cancel') ? 'b-hold' : 'b-prog');
+            const isDone = stLow.includes('done');
+            const cls = isDone ? 'b-done' : (stLow.includes('hold') || stLow.includes('cancel') ? 'b-hold' : 'b-prog');
             return `<tr>
               <td class="num">${idx + 1}</td>
               <td>${esc(it.divisi)}</td>
               <td>${esc(it.klasifikasi)}</td>
-              <td><b>${esc(it.namaCustomer)}</b></td>
+              <td>${esc(it.namaCustomer)}</td>
               <td>${esc(it.detailPekerjaan)}</td>
               <td>${esc(it.updateProgress)}</td>
               <td>${esc(it.woMasuk)}</td>
@@ -818,7 +1011,7 @@ function renderPendingan(groups) {
               <td>${esc(it.targetRfsTeknis)}</td>
               <td>${esc(it.tglSelesai)}</td>
               <td>${esc(it.rfsSales)}</td>
-              <td class="num"><span class="badge ${cls}">${esc(it.status)}</span></td>
+              <td class="num"><span class="badge ${cls}">${esc(it.status)}</span><span class="print-val c ${isDone ? 'b' : ''}">${esc(it.status)}</span></td>
             </tr>`;
           }).join('')}
         </tbody>
