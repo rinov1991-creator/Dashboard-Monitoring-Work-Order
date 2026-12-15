@@ -3,479 +3,510 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Report Daily Tech Ops Bali</title>
+<title>Dashboard Monitoring WO v6</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0d0d0f;--p:#17171a;--p2:#1f1f23;--bd:#2a2a30;--tx:#f3f3f3;--mu:#9a9aa4;--or:#ff6b00;--on:#4df0a5;--off:#ffb0c4;--pg:#ff7a1a}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:13px/1.4 "Space Grotesk",system-ui,sans-serif}
-.w{max-width:1380px;margin:0 auto;padding:16px clamp(10px,2vw,24px) 40px;display:grid;gap:14px}
-.bar1{background:var(--p);border:1px solid var(--bd);border-radius:26px;padding:12px 18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
-.brand{display:flex;gap:12px;align-items:center}
-.brand b{display:block;font-size:18px;line-height:1.1}.brand small{color:var(--mu);font-size:10px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
-.chip{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:7px 14px;font-size:12px;color:var(--mu);display:flex;gap:8px;align-items:center}
-.chip input[type="date"],.chip select{background:transparent;border:0;color:var(--tx);font:inherit;font-weight:600;outline:0;cursor:pointer;color-scheme:dark}
-.chip select option{background:var(--p);color:var(--tx)}
-.rt{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.btn{font:inherit;font-weight:600;font-size:12px;color:var(--tx);background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:8px 15px;cursor:pointer;display:inline-flex;gap:6px;align-items:center;text-decoration:none;transition:border-color .2s,transform .15s}
-.btn:hover{border-color:var(--or)}
-.btn:active{transform:scale(.97)}
-.btn-or{background:var(--or);border-color:var(--or);color:#1a0b00;font-weight:700}
-.btn-sm{padding:5px 11px;font-size:11px}
-.card{background:var(--p);border:1px solid var(--bd);border-radius:26px;padding:18px;overflow-x:auto}
-.ch{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px;border-bottom:1px solid var(--bd);padding-bottom:10px;flex-wrap:wrap}
-.ch h3{margin:0;font-size:15px;color:var(--or);text-transform:uppercase;letter-spacing:.03em}
-.sub-note{margin:4px 0 0;font-size:11px;color:var(--mu);font-weight:400;line-height:1.45}
-.sub-note b{color:var(--tx);font-weight:600}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media(max-width:960px){.grid2{grid-template-columns:1fr}}
-.sc-x{overflow-x:auto;padding-bottom:4px}
-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-.tbl-teknis{min-width:1360px}
-th,td{border:1px solid var(--bd);padding:7px 9px;text-align:left;vertical-align:top}
-th{background:var(--p2);color:var(--mu);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
-td input,td select{width:100%;background:#111114;color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:6px 8px;font:inherit;font-size:12px;outline:0}
-td input:focus,td select:focus{border-color:var(--or)}
-.kendala-in{margin-top:6px;border-color:#f59e0b !important;background:#261b0d !important}
-.det-in{margin-top:4px}
-.badge{display:inline-block;border-radius:999px;padding:2px 9px;font-size:10px;font-weight:700}
-.b-done{background:#12382a;color:var(--on)}.b-prog{background:#3a2210;color:var(--or)}.b-tim{background:var(--p2);color:var(--mu);margin-top:4px}
-.print-head{display:none}
-#st{font-size:12px;color:var(--or);font-weight:600}
-#st.err{color:var(--off)}
-
-/* Filter Bar & Notifikasi Animasi */
-.flt-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.spin{display:inline-block;animation:spin 1s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.flt-notif{display:none;align-items:center;gap:6px;background:#12382a;border:1px solid rgba(77,240,165,.35);color:var(--on);border-radius:999px;padding:5px 12px;font-size:11px;font-weight:600}
-.flt-notif.show{display:inline-flex;animation:popBadge .38s cubic-bezier(.16,1,.3,1)}
-@keyframes popBadge{0%{opacity:0;transform:translateY(-4px) scale(.94)}100%{opacity:1;transform:translateY(0) scale(1)}}
-
-/* ==================== FORMAT CETAK PDF (A4 LANDSCAPE) ==================== */
-@media print {
-  @page { size: A4 landscape; margin: 7mm; }
-  body { background: #fff !important; color: #000 !important; font-size: 8.5px; }
-  .w { max-width: 100%; padding: 0; gap: 10px; }
-  .no-print { display: none !important; }
-  .print-head {
-    display: block; text-align: center; font-size: 13px; font-weight: 700;
-    border-bottom: 2px solid #000; padding-bottom: 4px; margin-bottom: 6px;
-  }
-  .card { background: #fff !important; border: none !important; border-radius: 0 !important; padding: 0 !important; overflow: visible !important; }
-  .sc-x { overflow: visible !important; }
-  .tbl-teknis { min-width: 100% !important; }
-  .ch { border-bottom: 1px solid #000; padding-bottom: 2px; margin-bottom: 4px; }
-  .ch h3 { color: #000 !important; font-size: 10px; }
-  th { background: #ff6b00 !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; font-size: 8px; padding: 4px; border: 1px solid #333 !important; white-space: normal; }
-  td { border: 1px solid #444 !important; color: #000 !important; padding: 3px 5px; font-size: 8px; }
-  tr { break-inside: avoid; page-break-inside: avoid; }
-  td input, td select {
-    border: none !important; background: transparent !important; color: #000 !important;
-    padding: 0 !important; font-size: 8px; appearance: none; -webkit-appearance: none;
-  }
-  .badge { border: 1px solid #555; background: transparent !important; color: #000 !important; }
+:root{
+  --bg:#0d0d0f;--p:#17171a;--p2:#1f1f23;--bd:#2a2a30;--tx:#f3f3f3;--mu:#9a9aa4;
+  --or:#ff6b00;--tpl:#FF9933;--on:#4df0a5;--off:#ffb0c4;--warn:#ffd166;--cy:#5ce1e6
 }
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:13px/1.45 "Space Grotesk",system-ui,sans-serif}
+.w{max-width:1440px;margin:0 auto;padding:16px clamp(10px,2vw,24px) 48px;display:grid;gap:14px}
+
+/* Top Bar */
+.bar{background:var(--p);border:1px solid var(--bd);border-radius:24px;padding:14px 18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.brand b{display:block;font-size:18px;line-height:1.2}
+.brand small{color:var(--mu);font-size:10px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+.chip{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:6px 13px;font-size:12px;color:var(--mu);display:inline-flex;gap:7px;align-items:center}
+.chip select,.chip input{background:transparent;border:0;color:var(--tx);font:inherit;font-weight:600;outline:0;cursor:pointer;color-scheme:dark}
+.chip input{cursor:text;min-width:160px}
+.chip select option{background:var(--p);color:var(--tx)}
+
+.btn{font:inherit;font-weight:600;font-size:12px;color:var(--tx);background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:8px 15px;cursor:pointer;display:inline-flex;gap:6px;align-items:center;text-decoration:none;transition:border-color .2s,transform .15s}
+.btn:hover{border-color:var(--tpl)}
+.btn:active{transform:scale(.97)}
+.btn-or{background:var(--tpl);border-color:var(--tpl);color:#1a0b00;font-weight:700}
+.btn-sm{padding:5px 11px;font-size:11px}
+
+/* KPI Summary Cards */
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+@media(max-width:1100px){.kpis{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--p);border:1px solid var(--bd);border-radius:20px;padding:14px 16px;cursor:pointer;transition:border-color .2s,transform .15s}
+.kpi:hover{border-color:var(--tpl);transform:translateY(-1px)}
+.kpi.act{border-color:var(--tpl);background:#201a14}
+.kpi small{display:block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--mu)}
+.kpi b{display:block;font-size:24px;margin-top:4px;font-variant-numeric:tabular-nums}
+.kpi span{display:block;font-size:11px;color:var(--mu);margin-top:2px}
+
+/* Cards & Tables */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:1024px){.grid2{grid-template-columns:1fr}}
+.card{background:var(--p);border:1px solid var(--bd);border-radius:24px;padding:18px;overflow:hidden}
+.ch{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--bd);flex-wrap:wrap}
+.ch h3{margin:0;font-size:13px;color:var(--tpl);text-transform:uppercase;letter-spacing:.03em}
+.ch small{color:var(--mu);font-size:11px}
+.sc{overflow-x:auto}
+
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{border:1px solid var(--bd);padding:7px 9px;text-align:left;vertical-align:middle}
+th{background:var(--p2);color:var(--tpl);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap}
+th.grp{text-align:center;background:rgba(255,153,51,.14)}
+td.num,th.num{text-align:center}
+tr.tot td{background:rgba(255,153,51,.15);color:var(--tpl);font-weight:700}
+tbody tr:hover td{background:rgba(255,255,255,.02)}
+
+.tbl-det{min-width:1180px}
+.badge{display:inline-block;border-radius:999px;padding:2px 9px;font-size:10px;font-weight:700;white-space:nowrap}
+.b-done,.b-on{background:#12382a;color:var(--on)}
+.b-prog{background:#3a2810;color:var(--warn)}
+.b-off,.b-can{background:#3a1822;color:var(--off)}
+.b-seg{background:#182a3a;color:var(--cy)}
+.b-tim{background:var(--p2);color:var(--tx);border:1px solid var(--bd)}
+.b-mut{background:var(--p2);color:var(--mu)}
+
+#st{font-size:12px;color:var(--tpl);font-weight:600}
+#st.err{color:var(--off)}
 </style>
 </head>
 <body>
 <div class="w">
-  <div class="print-head" id="printTitle">REPORT BLIP TECH OPS BALI</div>
-
-  <div class="bar1 no-print">
+  <!-- HEADER -->
+  <div class="bar">
     <div class="brand">
-      <a class="btn" href="index.html">← Monitoring WO</a>
-      <div><b>Report Daily Tech Ops Bali</b><small>Auto-Sync TS Area, TS Reps &amp; Pendingan WO</small></div>
+      <b>Dashboard Monitoring WO v6</b>
+      <small>BLiP Tech Ops Bali • Monitoring Work Order &amp; KPI</small>
     </div>
-    <div class="rt">
-      <div class="chip">Tanggal Report: <input type="date" id="tglReport"></div>
-      <button class="btn" id="btnSync" onclick="loadDaily(false)">🔄 Tarik Data</button>
-      <button class="btn btn-or" onclick="window.print()">🖨️ Export PDF</button>
-    </div>
-  </div>
-
-  <div id="st" class="no-print"></div>
-
-  <!-- BLOK 1: UPDATE TASK (H-1) -->
-  <div class="card">
-    <div class="ch">
-      <div>
-        <h3 id="hBlok1">UPDATE TASK</h3>
-        <p class="sub-note no-print">Rekapitulasi otomatis jumlah status WO berdasarkan data aktif pada tabel <b>Pendingan Work Order</b> (mengikuti filter bulan yang dipilih).</p>
-      </div>
-    </div>
-    <table>
-      <thead>
-        <tr>
-          <th>Kategori Work Order</th>
-          <th style="width:95px">On Progress</th>
-          <th style="width:95px">Done</th>
-          <th style="width:95px">Reschedule</th>
-          <th style="width:95px">Hold</th>
-          <th style="width:95px">Cancel</th>
-          <th style="width:95px">Total</th>
-        </tr>
-      </thead>
-      <tbody id="tbUpdate"></tbody>
-    </table>
-  </div>
-
-  <!-- BLOK 2: REPORT TEKNIS (H-1 AUTO TS AREA + TS REPS) -->
-  <div class="card">
-    <div class="ch">
-      <div>
-        <h3 id="hBlok2">REPORT TEKNIS</h3>
-        <p class="sub-note no-print">Ditarik otomatis dari GSheet laporan harian <b>TS Area</b> &amp; <b>TS Reps</b> tanggal H-1. Geser tabel ke samping untuk input/edit manual; <b>SLA</b> otomatis <i>On Target</i> jika status <b>Done</b>, dan kolom <b>Kendala</b> muncul jika status selain Done.</p>
-      </div>
-      <button class="btn btn-sm no-print" onclick="addTeknisRow()">+ Tambah Baris</button>
-    </div>
-    <div class="sc-x">
-      <table class="tbl-teknis">
-        <thead>
-          <tr>
-            <th style="width:135px">No Tiket</th>
-            <th style="width:105px">Tanggal</th>
-            <th style="width:78px">Start</th>
-            <th style="width:78px">End</th>
-            <th style="width:185px">Nama Site</th>
-            <th style="width:95px">Segment</th>
-            <th style="width:165px">Case Klasifikasi</th>
-            <th style="width:270px">Detail Pekerjaan &amp; Kendala</th>
-            <th style="width:65px">Durasi</th>
-            <th style="width:115px">Status</th>
-            <th style="width:85px">SLA</th>
-            <th style="width:140px">PIC</th>
-            <th class="no-print" style="width:40px"></th>
-          </tr>
-        </thead>
-        <tbody id="tbTeknis"></tbody>
-      </table>
+    <div class="ctrl">
+      <div class="chip">Bulan: <select id="selMonth" onchange="onFilterChange(true)"></select></div>
+      <div class="chip">Week: <select id="selWeek" onchange="onFilterChange(false)"></select></div>
+      <button class="btn" onclick="loadData(true)">🔄 Sync</button>
+      <button class="btn" onclick="exportCSV()">📥 Export CSV</button>
+      <a class="btn btn-or" href="daily.html">📋 Report Daily</a>
     </div>
   </div>
 
-  <!-- BLOK 3 & 4: JADWAL TEKNIS (TS AREA & REPS) & SHIFT ROSTER (HARI H - INPUT MANUAL) -->
+  <div id="st"></div>
+
+  <!-- 6 KPI SUMMARY CARDS -->
+  <div class="kpis" id="kpiCards"></div>
+
+  <!-- SEGMENT B2B & RETAIL -->
   <div class="grid2">
     <div class="card">
-      <div class="ch">
-        <div>
-          <h3 id="hBlok3Area">JADWAL TEKNIS TS AREA</h3>
-          <p class="sub-note no-print">Input manual rencana penugasan lapangan tim <b>TS Area</b> untuk tanggal report berjalan.</p>
-        </div>
-        <button class="btn btn-sm no-print" onclick="addJadwalRow('tbJadwalArea')">+ Tambah Site</button>
-      </div>
-      <table>
-        <thead>
-          <tr>
-            <th>Nama Site</th>
-            <th style="width:155px">Klasifikasi</th>
-            <th style="width:125px">PIC</th>
-            <th class="no-print" style="width:36px"></th>
-          </tr>
-        </thead>
-        <tbody id="tbJadwalArea"></tbody>
-      </table>
-
-      <div class="ch" style="margin-top:16px">
-        <div>
-          <h3 id="hBlok3Reps">JADWAL TEKNIS TS REPRESENTATIVE</h3>
-          <p class="sub-note no-print">Input manual rencana penugasan lapangan tim <b>TS Representative</b> untuk tanggal report berjalan.</p>
-        </div>
-        <button class="btn btn-sm no-print" onclick="addJadwalRow('tbJadwalReps')">+ Tambah Site</button>
-      </div>
-      <table>
-        <thead>
-          <tr>
-            <th>Nama Site</th>
-            <th style="width:155px">Klasifikasi</th>
-            <th style="width:125px">PIC</th>
-            <th class="no-print" style="width:36px"></th>
-          </tr>
-        </thead>
-        <tbody id="tbJadwalReps"></tbody>
-      </table>
+      <div class="ch"><h3>Segment B2B — Rekap &amp; KPI</h3><small id="subB2b"></small></div>
+      <div class="sc"><table id="tblB2b"></table></div>
     </div>
-
     <div class="card">
-      <div class="ch">
-        <div>
-          <h3 id="hBlok4Area">JADWAL TECHNICAL SUPPORT AREA</h3>
-          <p class="sub-note no-print">Input manual status shift, cuti, atau off personil <b>TS Area</b> pada tanggal report berjalan.</p>
-        </div>
-        <button class="btn btn-sm no-print" onclick="addShiftRow('tbShiftArea')">+ Personil</button>
-      </div>
-      <table>
-        <thead><tr><th>Nama Personil</th><th style="width:175px">Shift / Status</th><th class="no-print" style="width:36px"></th></tr></thead>
-        <tbody id="tbShiftArea"></tbody>
-      </table>
-
-      <div class="ch" style="margin-top:16px">
-        <div>
-          <h3 id="hBlok4Reps">JADWAL TECHNICAL SUPPORT REPRESENTATIVE</h3>
-          <p class="sub-note no-print">Input manual status shift, cuti, atau off personil <b>TS Representative</b> pada tanggal report berjalan.</p>
-        </div>
-        <button class="btn btn-sm no-print" onclick="addShiftRow('tbShiftReps')">+ Personil</button>
-      </div>
-      <table>
-        <thead><tr><th>Nama Personil</th><th style="width:175px">Shift / Status</th><th class="no-print" style="width:36px"></th></tr></thead>
-        <tbody id="tbShiftReps"></tbody>
-      </table>
+      <div class="ch"><h3>Segment Retail — Rekap &amp; KPI</h3><small id="subRt"></small></div>
+      <div class="sc"><table id="tblRt"></table></div>
     </div>
   </div>
 
-  <!-- BLOK 5: PENDINGAN WO (LIVE SNAPSHOT + 2 FILTER BULAN) -->
+  <!-- TS AREA (B2B & RETAIL) -->
+  <div class="grid2">
+    <div class="card">
+      <div class="ch"><h3>Technical Support Area — B2B</h3><small id="subTsB2b"></small></div>
+      <div class="sc"><table id="tblTsB2b"></table></div>
+    </div>
+    <div class="card">
+      <div class="ch"><h3>Technical Support Area — Retail</h3><small id="subTsRt"></small></div>
+      <div class="sc"><table id="tblTsRt"></table></div>
+    </div>
+  </div>
+
+  <!-- REPRESENTATIVE -->
+  <div class="card">
+    <div class="ch"><h3>Representative — Rekap Status &amp; KPI</h3><small id="subRep"></small></div>
+    <div class="sc"><table id="tblRep"></table></div>
+  </div>
+
+  <!-- DETAIL WORK ORDER -->
   <div class="card">
     <div class="ch">
-      <div style="flex:1;min-width:260px">
-        <h3>PENDINGAN WORK ORDER</h3>
-        <p class="sub-note no-print">Sumber: <b>REKAP ADMIN BLIP OPS BALI 2026</b>. Ketentuan: <b>Bulan 1 (Bulan Sebelumnya)</b> hanya menarik WO berstatus <i>On Progress</i>, sedangkan <b>Bulan 2 (Bulan Berjalan)</b> menarik semua status pekerjaan. Kategori tanpa data otomatis disembunyikan.</p>
+      <div>
+        <h3>Detail Data Work Order</h3>
+        <small id="detCount">Menampilkan 0 data</small>
       </div>
-      <div class="flt-bar no-print">
-        <div class="chip" style="padding:5px 12px">Bulan 1: <select id="fBulan1" aria-label="Filter Bulan 1"></select></div>
-        <div class="chip" style="padding:5px 12px">Bulan 2: <select id="fBulan2" aria-label="Filter Bulan 2"></select></div>
-        <button class="btn btn-or btn-sm" id="btnFilterWO" onclick="applyPendinganFilter()">Terapkan Filter</button>
-        <span id="filterNotif" class="flt-notif"></span>
+      <div class="ctrl">
+        <div class="chip">🔍 <input type="text" id="qSearch" placeholder="Cari pelanggan / sub WO..." oninput="renderDetail()"></div>
+        <div class="chip">Segmen:
+          <select id="fSeg" onchange="renderDetail()">
+            <option value="">Semua</option>
+            <option value="b">B2B</option>
+            <option value="r">Retail</option>
+          </select>
+        </div>
+        <div class="chip">Tim:
+          <select id="fTim" onchange="renderDetail()">
+            <option value="">Semua</option>
+            <option value="ts">TS Area</option>
+            <option value="rep">Representative</option>
+          </select>
+        </div>
+        <div class="chip">Status:
+          <select id="fSt" onchange="renderDetail()">
+            <option value="">Semua</option>
+            <option value="1">Done</option>
+            <option value="2">On Progress</option>
+            <option value="0">Cancel</option>
+          </select>
+        </div>
+        <div class="chip">KPI:
+          <select id="fKpi" onchange="renderDetail()">
+            <option value="">Semua</option>
+            <option value="3">On Target</option>
+            <option value="1">Off Target</option>
+            <option value="2">On Progress</option>
+            <option value="4">Cancel</option>
+            <option value="0">Blank</option>
+          </select>
+        </div>
+        <button class="btn btn-sm" onclick="resetFilters()">Reset</button>
       </div>
     </div>
-    <div id="wrapPendingan"></div>
+    <div class="sc">
+      <table class="tbl-det">
+        <thead>
+          <tr>
+            <th class="num">NO</th>
+            <th>WORK ORDER</th>
+            <th>SUB WORK ORDER</th>
+            <th class="num">SEGMEN</th>
+            <th>NAMA PELANGGAN</th>
+            <th>TIM</th>
+            <th class="num">TGL WO</th>
+            <th class="num">TARGET RFS SALES</th>
+            <th class="num">TARGET RFS TEKNIS</th>
+            <th class="num">ACTUAL RFS</th>
+            <th class="num">STATUS</th>
+            <th class="num">KPI</th>
+          </tr>
+        </thead>
+        <tbody id="tbDetail"></tbody>
+      </table>
+    </div>
   </div>
 </div>
 
 <script>
 const API = 'https://script.google.com/macros/s/AKfycbz2MIo8_My-EPEawBQC1QNsfudcx3oj-_faJ6yvjKonOPLPm9R-NhM6YHVWFMQRGpWr/exec';
-const esc = s => String(s || '').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const esc = s => String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 
-const ROSTER_AREA = [
-  'Kadek Rinov Siva P', 'Pande Aditya Pradana', 'Ahmad Roqib Febrian Arfano',
-  'Supandi', 'Gusti Komang Agung Dimas', 'Masriadi'
-];
-const ROSTER_REPS = [
-  'Made Buana M', 'Gede Shandy Satya Dharma', 'Feri Sucipto',
-  'Putu Karaska Radita Putra', 'Made Deny Permana'
-];
-const SHIFT_LIST = ['Shift 1 (08.30-17.30)', 'Shift 2 (14.00-22.00)', 'Cuti', 'Off', 'SPPD'];
-let customFilterActive = false;
+const KPI_NAMES = ['Blank', 'Off Target', 'On Progress', 'On Target', 'Cancel'];
+const KPI_CLS   = ['b-mut', 'b-off', 'b-prog', 'b-on', 'b-can'];
+const ST_NAMES  = ['Cancel', 'Done', 'On Progress'];
+const ST_CLS    = ['b-can', 'b-done', 'b-prog'];
 
-function init() {
-  const now = new Date();
-  const iso = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
-  const inp = document.getElementById('tglReport');
-  inp.value = iso;
-  inp.onchange = () => {
-    customFilterActive = false;
-    loadDaily(false);
-  };
+let STATE = { names: [], month: '', week: '', weeks: [], D: { total: 0, rows: [] } };
+let filteredRows = [];
 
-  ROSTER_AREA.forEach(n => addShiftRow('tbShiftArea', n));
-  ROSTER_REPS.forEach(n => addShiftRow('tbShiftReps', n));
-  addJadwalRow('tbJadwalArea');
-  addJadwalRow('tbJadwalReps');
-  loadDaily(false);
+function setStatus(msg, isErr = false) {
+  const el = document.getElementById('st');
+  el.className = isErr ? 'err' : '';
+  el.textContent = msg;
 }
 
-function addShiftRow(id, nama = '') {
-  const tr = document.createElement('tr');
-  tr.innerHTML = `
-    <td><input type="text" value="${esc(nama)}" placeholder="Nama personil..."></td>
-    <td><select>${SHIFT_LIST.map(s => `<option>${s}</option>`).join('')}</select></td>
-    <td class="no-print"><button class="btn btn-sm" onclick="this.closest('tr').remove()">✕</button></td>`;
-  document.getElementById(id).appendChild(tr);
+function fetchPayload(month, week) {
+  return new Promise((resolve, reject) => {
+    if (typeof google !== 'undefined' && google.script && google.script.run) {
+      google.script.run
+        .withSuccessHandler(resolve)
+        .withFailureHandler(err => reject(new Error(err.message || err)))
+        .getInit(month || undefined, week || undefined);
+    } else {
+      const url = `${API}?api=1&month=${encodeURIComponent(month || '')}&week=${encodeURIComponent(week || '')}&t=${Date.now()}`;
+      fetch(url)
+        .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(resolve)
+        .catch(reject);
+    }
+  });
 }
 
-function addJadwalRow(tbodyId) {
-  const tr = document.createElement('tr');
-  tr.innerHTML = `
-    <td><input type="text" placeholder="Nama Site..."></td>
-    <td><select><option>Preventive</option><option>Maintenance Lastmile</option><option>Maintenance Perangkat</option><option>Instalasi</option><option>Perapihan</option></select></td>
-    <td><input type="text" placeholder="PIC Teknisi..."></td>
-    <td class="no-print"><button class="btn btn-sm" onclick="this.closest('tr').remove()">✕</button></td>`;
-  document.getElementById(tbodyId).appendChild(tr);
-}
-
-function applyPendinganFilter() {
-  customFilterActive = true;
-  loadDaily(true);
-}
-
-async function loadDaily(fromFilterBtn = false) {
-  const st = document.getElementById('st');
-  const d = document.getElementById('tglReport').value;
-  const btnFlt = document.getElementById('btnFilterWO');
-  const notif = document.getElementById('filterNotif');
-
-  st.className = 'no-print';
-  st.textContent = '⏳ Menarik data dari TS Area, TS Reps & Rekap Pendingan WO...';
-
-  if (fromFilterBtn) {
-    btnFlt.disabled = true;
-    btnFlt.innerHTML = '<span class="spin">⏳</span> Memfilter...';
-    notif.classList.remove('show');
-  }
-
-  let url = `${API}?api=daily&date=${encodeURIComponent(d)}&t=${Date.now()}`;
-  if (customFilterActive) {
-    const m1 = document.getElementById('fBulan1').value;
-    const m2 = document.getElementById('fBulan2').value;
-    url += `&m1=${encodeURIComponent(m1)}&m2=${encodeURIComponent(m2)}`;
-  }
-
+async function loadData(resetWeek = false) {
+  const m = document.getElementById('selMonth').value;
+  const w = resetWeek ? '' : document.getElementById('selWeek').value;
+  setStatus('⏳ Memuat data Dashboard Monitoring WO...');
   try {
-    const res = await fetch(url);
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    const data = await res.json();
-    if (data.error) throw new Error(data.error);
-
-    st.textContent = '';
-    document.title = `REPORT BLIP TECH OPS BALI ${data.tanggalReportJudul}`;
-    document.getElementById('printTitle').textContent = `REPORT BLIP TECH OPS BALI ${data.tanggalReportJudul}`;
-    document.getElementById('hBlok1').textContent = `UPDATE TASK ${data.tanggalHMin1}`;
-    document.getElementById('hBlok2').textContent = `REPORT TEKNIS ${data.tanggalHMin1}`;
-    document.getElementById('hBlok3Area').textContent = `JADWAL TEKNIS TS AREA ${data.tanggalReport}`;
-    document.getElementById('hBlok3Reps').textContent = `JADWAL TEKNIS TS REPRESENTATIVE ${data.tanggalReport}`;
-    document.getElementById('hBlok4Area').textContent = `JADWAL TECHNICAL SUPPORT AREA ${data.tanggalReport}`;
-    document.getElementById('hBlok4Reps').textContent = `JADWAL TECHNICAL SUPPORT REPRESENTATIVE ${data.tanggalReport}`;
-
-    populateMonthFilters(data.availableMonths || [], data.selectedM1 || '', data.selectedM2 || '');
-    renderUpdate(data.updateTask || []);
-    renderTeknis(data.reportTeknis || [], data.tanggalHMin1);
-    renderPendingan(data.pendinganWO || []);
-
-    if (fromFilterBtn) {
-      const lbl1 = data.selectedM1 && data.selectedM1 !== 'NONE' ? data.selectedM1.replace(/^rekap /i, '') : '';
-      const lbl2 = data.selectedM2 && data.selectedM2 !== 'NONE' ? data.selectedM2.replace(/^rekap /i, '') : '';
-      const ket = [lbl1, lbl2].filter(Boolean).join(' & ') || 'Semua';
-      notif.textContent = `✓ Update data selesai (${ket})`;
-      notif.classList.remove('show');
-      void notif.offsetWidth;
-      notif.classList.add('show');
-    }
+    const res = await fetchPayload(m, w);
+    if (res.error) throw new Error(res.error);
+    STATE = res;
+    setStatus('');
+    syncSelectors();
+    renderAll();
   } catch (e) {
-    st.className = 'no-print err';
-    st.textContent = 'Gagal memuat data: ' + e.message;
-  } finally {
-    if (fromFilterBtn) {
-      btnFlt.disabled = false;
-      btnFlt.textContent = 'Terapkan Filter';
+    setStatus('Gagal memuat data: ' + e.message, true);
+  }
+}
+
+function onFilterChange(monthChanged) {
+  loadData(monthChanged);
+}
+
+function syncSelectors() {
+  const sm = document.getElementById('selMonth');
+  sm.innerHTML = (STATE.names || []).map(n =>
+    `<option value="${esc(n)}"${n === STATE.month ? ' selected' : ''}>${esc(n)}</option>`
+  ).join('');
+
+  const sw = document.getElementById('selWeek');
+  const wks = STATE.weeks || [];
+  sw.innerHTML = `<option value="">Semua Week</option>` + wks.map(w =>
+    `<option value="${esc(w)}"${w === STATE.week ? ' selected' : ''}>${esc(w)}</option>`
+  ).join('');
+}
+
+function renderAll() {
+  const D = STATE.D || {};
+  const rows = D.rows || [];
+
+  // Summary counts
+  const tot = rows.length;
+  const done = rows.filter(r => r.s === 1).length;
+  const prog = rows.filter(r => r.s === 2).length;
+  const can  = rows.filter(r => r.s === 0).length;
+  const onT  = rows.filter(r => r.k === 3).length;
+  const offT = rows.filter(r => r.k === 1).length;
+
+  const pct = n => tot ? ((n / tot) * 100).toFixed(1) + '%' : '0%';
+  const cards = [
+    { id: 'all',  lbl: 'Total Work Order', val: tot,  sub: STATE.week || 'Semua Week', col: 'var(--tpl)' },
+    { id: 'done', lbl: 'Status Done',      val: done, sub: pct(done), col: 'var(--on)' },
+    { id: 'prog', lbl: 'On Progress',      val: prog, sub: pct(prog), col: 'var(--warn)' },
+    { id: 'can',  lbl: 'Cancel',           val: can,  sub: pct(can),  col: 'var(--off)' },
+    { id: 'onT',  lbl: 'KPI On Target',    val: onT,  sub: pct(onT),  col: 'var(--on)' },
+    { id: 'offT', lbl: 'KPI Off Target',   val: offT, sub: pct(offT), col: 'var(--off)' }
+  ];
+
+  document.getElementById('kpiCards').innerHTML = cards.map(c => `
+    <div class="kpi" onclick="quickFilter('${c.id}')">
+      <small>${c.lbl}</small>
+      <b style="color:${c.col}">${c.val}</b>
+      <span>${esc(c.sub)}</span>
+    </div>
+  `).join('');
+
+  // Render 5 Rekap Tables
+  renderSegTable('tblB2b', 'subB2b', D.b2bCnt || [], D.b2bKpi || []);
+  renderSegTable('tblRt',  'subRt',  D.rtCnt  || [], D.rtKpi  || []);
+  renderTeamTable('tblTsB2b', 'subTsB2b', D.tsB2bSt || [], D.tsB2bKpi || []);
+  renderTeamTable('tblTsRt',  'subTsRt',  D.tsRtSt  || [], D.tsRtKpi  || []);
+  renderTeamTable('tblRep',   'subRep',   D.repSt   || [], D.repKpi   || []);
+
+  renderDetail();
+}
+
+// Segment Table: cntRows = [[wo, count]], kpiRows = [[wo, k0(Blank), k1(Off), k2(Prog), k3(On), k4(Cancel)]]
+function renderSegTable(tblId, subId, cntRows, kpiRows) {
+  const kMap = {};
+  kpiRows.forEach(r => kMap[r[0]] = r);
+  let tTot = 0, tOn = 0, tProg = 0, tOff = 0, tCan = 0, tBlk = 0;
+
+  const body = cntRows.map(r => {
+    const wo = r[0], cnt = r[1] || 0;
+    const k = kMap[wo] || [wo, 0, 0, 0, 0, 0];
+    const blk = k[1]||0, off = k[2]||0, prg = k[3]||0, on = k[4]||0, can = k[5]||0;
+    tTot += cnt; tOn += on; tProg += prg; tOff += off; tCan += can; tBlk += blk;
+    return `<tr>
+      <td><b>${esc(wo)}</b></td>
+      <td class="num"><b>${cnt}</b></td>
+      <td class="num" style="color:var(--on)">${on}</td>
+      <td class="num" style="color:var(--warn)">${prg}</td>
+      <td class="num" style="color:var(--off)">${off}</td>
+      <td class="num">${can}</td>
+      <td class="num" style="color:var(--mu)">${blk}</td>
+    </tr>`;
+  }).join('');
+
+  document.getElementById(subId).textContent = `Total: ${tTot} WO`;
+  document.getElementById(tblId).innerHTML = `
+    <thead>
+      <tr>
+        <th rowspan="2">WORK ORDER</th>
+        <th rowspan="2" class="num">TOTAL</th>
+        <th colspan="5" class="grp">BREAKDOWN KPI</th>
+      </tr>
+      <tr>
+        <th class="num">ON TARGET</th>
+        <th class="num">ON PROG</th>
+        <th class="num">OFF TARGET</th>
+        <th class="num">CANCEL</th>
+        <th class="num">BLANK</th>
+      </tr>
+    </thead>
+    <tbody>
+      ${body || '<tr><td colspan="7" class="num" style="color:var(--mu)">Tidak ada data</td></tr>'}
+      ${cntRows.length ? `<tr class="tot">
+        <td>GRAND TOTAL</td>
+        <td class="num">${tTot}</td>
+        <td class="num">${tOn}</td>
+        <td class="num">${tProg}</td>
+        <td class="num">${tOff}</td>
+        <td class="num">${tCan}</td>
+        <td class="num">${tBlk}</td>
+      </tr>` : ''}
+    </tbody>`;
+}
+
+// Team Table: stRows = [[wo, s0(Cancel), s1(Done), s2(OnProg)]], kpiRows = [[wo, k0, k1, k2, k3, k4]]
+function renderTeamTable(tblId, subId, stRows, kpiRows) {
+  const kMap = {};
+  kpiRows.forEach(r => kMap[r[0]] = r);
+  let tTot = 0, tDone = 0, tProgSt = 0, tCanSt = 0, tOn = 0, tProgKpi = 0, tOff = 0, tCanKpi = 0, tBlk = 0;
+
+  const body = stRows.map(r => {
+    const wo = r[0], canS = r[1]||0, done = r[2]||0, prgS = r[3]||0;
+    const tot = canS + done + prgS;
+    const k = kMap[wo] || [wo, 0, 0, 0, 0, 0];
+    const blk = k[1]||0, off = k[2]||0, prgK = k[3]||0, on = k[4]||0, canK = k[5]||0;
+    tTot += tot; tDone += done; tProgSt += prgS; tCanSt += canS;
+    tOn += on; tProgKpi += prgK; tOff += off; tCanKpi += canK; tBlk += blk;
+
+    return `<tr>
+      <td><b>${esc(wo)}</b></td>
+      <td class="num"><b>${tot}</b></td>
+      <td class="num" style="color:var(--on)">${done}</td>
+      <td class="num" style="color:var(--warn)">${prgS}</td>
+      <td class="num" style="color:var(--off)">${canS}</td>
+      <td class="num" style="color:var(--on)">${on}</td>
+      <td class="num" style="color:var(--warn)">${prgK}</td>
+      <td class="num" style="color:var(--off)">${off}</td>
+      <td class="num">${canK}</td>
+      <td class="num" style="color:var(--mu)">${blk}</td>
+    </tr>`;
+  }).join('');
+
+  document.getElementById(subId).textContent = `Total: ${tTot} WO`;
+  document.getElementById(tblId).innerHTML = `
+    <thead>
+      <tr>
+        <th rowspan="2">WORK ORDER</th>
+        <th rowspan="2" class="num">TOTAL</th>
+        <th colspan="3" class="grp">STATUS</th>
+        <th colspan="5" class="grp">BREAKDOWN KPI</th>
+      </tr>
+      <tr>
+        <th class="num">DONE</th>
+        <th class="num">ON PROG</th>
+        <th class="num">CANCEL</th>
+        <th class="num">ON TARGET</th>
+        <th class="num">ON PROG</th>
+        <th class="num">OFF TARGET</th>
+        <th class="num">CANCEL</th>
+        <th class="num">BLANK</th>
+      </tr>
+    </thead>
+    <tbody>
+      ${body || '<tr><td colspan="10" class="num" style="color:var(--mu)">Tidak ada data</td></tr>'}
+      ${stRows.length ? `<tr class="tot">
+        <td>GRAND TOTAL</td>
+        <td class="num">${tTot}</td>
+        <td class="num">${tDone}</td>
+        <td class="num">${tProgSt}</td>
+        <td class="num">${tCanSt}</td>
+        <td class="num">${tOn}</td>
+        <td class="num">${tProgKpi}</td>
+        <td class="num">${tOff}</td>
+        <td class="num">${tCanKpi}</td>
+        <td class="num">${tBlk}</td>
+      </tr>` : ''}
+    </tbody>`;
+}
+
+function quickFilter(mode) {
+  resetFilters(false);
+  if (mode === 'done') document.getElementById('fSt').value = '1';
+  else if (mode === 'prog') document.getElementById('fSt').value = '2';
+  else if (mode === 'can') document.getElementById('fSt').value = '0';
+  else if (mode === 'onT') document.getElementById('fKpi').value = '3';
+  else if (mode === 'offT') document.getElementById('fKpi').value = '1';
+  renderDetail();
+  document.getElementById('tbDetail').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function resetFilters(rerender = true) {
+  document.getElementById('qSearch').value = '';
+  document.getElementById('fSeg').value = '';
+  document.getElementById('fTim').value = '';
+  document.getElementById('fSt').value = '';
+  document.getElementById('fKpi').value = '';
+  if (rerender) renderDetail();
+}
+
+function renderDetail() {
+  const rows = (STATE.D && STATE.D.rows) || [];
+  const q   = document.getElementById('qSearch').value.toLowerCase().trim();
+  const seg = document.getElementById('fSeg').value;
+  const tim = document.getElementById('fTim').value;
+  const st  = document.getElementById('fSt').value;
+  const kpi = document.getElementById('fKpi').value;
+
+  filteredRows = rows.filter(r => {
+    if (seg && r.g !== seg) return false;
+    if (tim === 'ts' && !r.t) return false;
+    if (tim === 'rep' && !r.p) return false;
+    if (st !== '' && String(r.s) !== st) return false;
+    if (kpi !== '' && String(r.k) !== kpi) return false;
+    if (q) {
+      const hay = `${r.w} ${r.sb} ${r.nm} ${r.st}`.toLowerCase();
+      if (!hay.includes(q)) return false;
     }
-  }
-}
+    return true;
+  });
 
-function populateMonthFilters(months, sel1, sel2) {
-  const f1 = document.getElementById('fBulan1');
-  const f2 = document.getElementById('fBulan2');
-  const optNone = '<option value="NONE">-- Tidak Dipilih --</option>';
-  f1.innerHTML = optNone + months.map(m => `<option value="${esc(m)}"${m.toLowerCase()===sel1.toLowerCase()?' selected':''}>${esc(m)}</option>`).join('');
-  f2.innerHTML = optNone + months.map(m => `<option value="${esc(m)}"${m.toLowerCase()===sel2.toLowerCase()?' selected':''}>${esc(m)}</option>`).join('');
-}
-
-function renderUpdate(list) {
-  const tb = document.getElementById('tbUpdate');
-  let op=0, dn=0, rs=0, hd=0, cn=0, tot=0;
-  tb.innerHTML = list.map(r => {
-    op+=r.onProgress; dn+=r.done; rs+=r.reschedule; hd+=r.hold; cn+=r.cancel; tot+=r.total;
-    return `<tr><td><b>${esc(r.kategori)}</b></td><td>${r.onProgress}</td><td>${r.done}</td><td>${r.reschedule}</td><td>${r.hold}</td><td>${r.cancel}</td><td><b>${r.total}</b></td></tr>`;
-  }).join('') + `<tr style="background:rgba(255,107,0,.12);font-weight:700"><td>TOTAL</td><td>${op}</td><td>${dn}</td><td>${rs}</td><td>${hd}</td><td>${cn}</td><td>${tot}</td></tr>`;
-}
-
-function renderTeknis(rows, tgl) {
-  const tb = document.getElementById('tbTeknis');
-  tb.innerHTML = '';
-  if (!rows.length) {
-    tb.innerHTML = `<tr class="empty-row"><td colspan="13" style="text-align:center;color:var(--mu)">Tidak ada data report teknis otomatis pada tanggal ${esc(tgl)} (Klik "+ Tambah Baris" jika ada input manual)</td></tr>`;
+  document.getElementById('detCount').textContent = `Menampilkan ${filteredRows.length} dari ${rows.length} Work Order`;
+  const tb = document.getElementById('tbDetail');
+  if (!filteredRows.length) {
+    tb.innerHTML = '<tr><td colspan="12" class="num" style="color:var(--mu)">Tidak ada data yang cocok dengan filter</td></tr>';
     return;
   }
-  rows.forEach(r => addTeknisRow(r));
+
+  tb.innerHTML = filteredRows.map((r, idx) => {
+    const timList = [];
+    if (r.t) timList.push('<span class="badge b-tim">TS Area</span>');
+    if (r.p) timList.push('<span class="badge b-tim">Reps</span>');
+    return `<tr>
+      <td class="num">${idx + 1}</td>
+      <td><b>${esc(r.w)}</b></td>
+      <td>${esc(r.sb)}</td>
+      <td class="num"><span class="badge b-seg">${esc(r.sg)}</span></td>
+      <td>${esc(r.nm)}</td>
+      <td>${timList.join(' ') || '<span class="badge b-mut">-</span>'}</td>
+      <td class="num">${esc(r.to)}</td>
+      <td class="num">${esc(r.rs)}</td>
+      <td class="num">${esc(r.rt)}</td>
+      <td class="num">${esc(r.ar)}</td>
+      <td class="num"><span class="badge ${ST_CLS[r.s] || 'b-prog'}">${esc(r.st || ST_NAMES[r.s])}</span></td>
+      <td class="num"><span class="badge ${KPI_CLS[r.k] || 'b-mut'}">${KPI_NAMES[r.k] || 'Blank'}</span></td>
+    </tr>`;
+  }).join('');
 }
 
-function addTeknisRow(r = {}) {
-  const tb = document.getElementById('tbTeknis');
-  const emptyRow = tb.querySelector('.empty-row');
-  if (emptyRow) emptyRow.remove();
-
-  const stVal = r.status || 'Done';
-  const isDone = stVal.toLowerCase() === 'done';
-  const isManual = !r.problem && !r.action;
-  const tglDefault = r.tanggal || document.getElementById('hBlok2').textContent.replace('REPORT TEKNIS ', '').replace(/\//g, '-');
-
-  const tr = document.createElement('tr');
-  tr.innerHTML = `
-    <td><input type="text" value="${esc(r.tiket)}" placeholder="No Tiket"><span class="badge b-tim no-print">${esc(r.sumber || 'Manual')}</span></td>
-    <td><input type="text" value="${esc(tglDefault)}" placeholder="dd-mm-yyyy"></td>
-    <td><input type="text" value="${esc(r.start)}" placeholder="00:00" onchange="calcDurasi(this)"></td>
-    <td><input type="text" value="${esc(r.end)}" placeholder="00:00" onchange="calcDurasi(this)"></td>
-    <td><input type="text" value="${esc(r.namaSite)}" placeholder="Nama Site..."></td>
-    <td><input type="text" value="${esc(r.segment)}" placeholder="B2B/Retail"></td>
-    <td><input type="text" value="${esc(r.klasifikasi)}" placeholder="Klasifikasi..."></td>
-    <td>
-      ${r.problem ? `<div><b>Problem:</b> ${esc(r.problem)}</div>` : ''}
-      ${r.action ? `<div><b>Action:</b> ${esc(r.action)}</div>` : ''}
-      ${isManual ? `<input type="text" class="det-in" placeholder="Detail pekerjaan / action...">` : ''}
-      <input type="text" class="kendala-in" value="${esc(r.kendala)}" placeholder="⚠️ Isi kendala manual (Status bukan Done)..." style="display:${isDone ? 'none' : 'block'}">
-    </td>
-    <td class="c-dur">${esc(r.durasi)}</td>
-    <td>
-      <select onchange="onStatusChange(this)">
-        ${['Done','On Progress','Pending','Hold','Reschedule'].map(s => `<option${s.toLowerCase()===stVal.toLowerCase()?' selected':''}>${s}</option>`).join('')}
-      </select>
-    </td>
-    <td class="c-sla">${isDone ? 'On Target' : ''}</td>
-    <td><input type="text" value="${esc(r.pic)}" placeholder="PIC..."></td>
-    <td class="no-print"><button class="btn btn-sm" onclick="this.closest('tr').remove()">✕</button></td>`;
-  tb.appendChild(tr);
+function exportCSV() {
+  if (!filteredRows.length) return;
+  const headers = ['No','Work Order','Sub Work Order','Segment','Nama Pelanggan','TS Area','Reps','Tgl WO','Target RFS Sales','Target RFS Teknis','Actual RFS','Status','KPI'];
+  const csvRows = [headers.join(',')];
+  filteredRows.forEach((r, i) => {
+    const vals = [
+      i + 1, r.w, r.sb, r.sg, r.nm,
+      r.t ? 'Ya' : 'Tidak', r.p ? 'Ya' : 'Tidak',
+      r.to, r.rs, r.rt, r.ar,
+      r.st || ST_NAMES[r.s], KPI_NAMES[r.k] || 'Blank'
+    ].map(v => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`);
+    csvRows.push(vals.join(','));
+  });
+  const blob = new Blob([csvRows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `Monitoring_WO_${(STATE.month || 'Export').replace(/\s+/g, '_')}.csv`;
+  a.click();
 }
 
-function onStatusChange(sel) {
-  const tr = sel.closest('tr');
-  const isDone = sel.value.toLowerCase() === 'done';
-  tr.querySelector('.c-sla').textContent = isDone ? 'On Target' : '';
-  tr.querySelector('.kendala-in').style.display = isDone ? 'none' : 'block';
-}
-
-function calcDurasi(el) {
-  const tr = el.closest('tr');
-  const inp = tr.querySelectorAll('input');
-  const m1 = inp[2].value.trim().replace('.',':').match(/^(\d{1,2}):(\d{1,2})/);
-  const m2 = inp[3].value.trim().replace('.',':').match(/^(\d{1,2}):(\d{1,2})/);
-  if (m1 && m2) {
-    let diff = (parseInt(m2[1])*60 + parseInt(m2[2])) - (parseInt(m1[1])*60 + parseInt(m1[2]));
-    if (diff < 0) diff += 1440;
-    tr.querySelector('.c-dur').textContent = `${Math.floor(diff/60)}:${String(diff%60).padStart(2,'0')}`;
-  }
-}
-
-function renderPendingan(groups) {
-  const wrap = document.getElementById('wrapPendingan');
-  if (!groups.length) {
-    wrap.innerHTML = '<div style="color:var(--mu)">Tidak ada data pendingan WO pada bulan yang dipilih.</div>';
-    return;
-  }
-  wrap.innerHTML = groups.map(g => `
-    <div style="margin-bottom:14px">
-      <div style="font-weight:700;color:var(--or);margin-bottom:5px">PENDINGAN WO ${esc(g.kategori.toUpperCase())} (${g.items.length})</div>
-      <table>
-        <thead>
-          <tr>
-            <th>Divisi</th><th>Klasifikasi</th><th>Nama Customer</th><th>Detail Pekerjaan</th>
-            <th>Update Progress</th><th>WO Masuk</th><th>Durasi HK</th><th>Target HK</th>
-            <th>Target RFS Teknis</th><th>Tgl Selesai</th><th>RFS Sales</th><th>Status</th>
-          </tr>
-        </thead>
-        <tbody>
-          ${g.items.map(it => {
-            const done = it.status.toLowerCase().indexOf('done') > -1;
-            return `<tr>
-              <td>${esc(it.divisi)}</td><td>${esc(it.klasifikasi)}</td><td><b>${esc(it.namaCustomer)}</b></td>
-              <td>${esc(it.detailPekerjaan)}</td><td>${esc(it.updateProgress)}</td><td>${esc(it.woMasuk)}</td>
-              <td>${esc(it.durasiHK)}</td><td>${esc(it.targetHK)}</td><td>${esc(it.targetRfsTeknis)}</td>
-              <td>${esc(it.tglSelesai)}</td><td>${esc(it.rfsSales)}</td>
-              <td><span class="badge ${done?'b-done':'b-prog'}">${esc(it.status)}</span></td>
-            </tr>`;
-          }).join('')}
-        </tbody>
-      </table>
-    </div>`).join('');
-}
-
-init();
+loadData(false);
 </script>
 </body>
 </html>
